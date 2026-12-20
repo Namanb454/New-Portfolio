@@ -1,219 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import ProjectArt, { type ArtVariant } from "@/components/ProjectArt";
-
-type Group = "code" | "design" | "ai";
-type Project = {
-  id: string;
-  name: string;
-  kind: string;
-  type: string;
-  desc: string;
-  img?: string;
-  org?: string;
-  groups: Group[];
-  v: ArtVariant;
-  bg: string;
-  fgc?: string;
-  gridc?: string;
-  stack: string[];
-  href: string;
-  role: string;
-  status: string;
-  year?: string;
-  overview: string;
-};
-
-const STACK: Record<string, [string, string]> = {
-  TypeScript: ["Ts", "01"],
-  "Next.js": ["Nx", "02"],
-  React: ["Re", "03"],
-  "Node.js": ["Nd", "04"],
-  "Tailwind CSS": ["Tw", "05"],
-  NestJS: ["Ns", "06"],
-  LLMs: ["Ai", "07"],
-};
-
-const RAW: Project[] = [
-  {
-    id: "roomi",
-    name: "Roomi",
-    kind: "PROPTECH",
-    type: "Web app · Marketplace",
-    desc: "Room rental & roommate-finding platform",
-    img: "/images/roomi.png",
-    org: "Mono",
-    groups: ["code"],
-    v: "type",
-    bg: "#FFFFFF",
-    fgc: "#0A0A0A",
-    gridc: "#F0F0F0",
-    stack: [],
-    href: "https://roomiapp.com/",
-    year: "2025",
-    role: "Full-stack developer",
-    status: "Live",
-    overview:
-      "Roomi is a room rental and roommate-finding platform that connects verified renters with available rooms and compatible roommates. It features map and list browsing with rich filters — price, urgency, layout, gender, verification, amenities and duration — plus roommate verification and in-app safety checks.",
-  },
-  {
-    id: "mapledrive",
-    name: "Maple Drive",
-    kind: "WEBSITE",
-    type: "Marketing website",
-    desc: "Executive search firm website",
-    img: "/images/maple_drive.png",
-    org: "Mono",
-    groups: ["code", "design"],
-    v: "type",
-    bg: "#0A0A0A",
-    fgc: "#F5F5F5",
-    gridc: "#1C1C1C",
-    stack: [],
-    href: "https://mapledrive.com/",
-    year: "2025",
-    role: "Design & development",
-    status: "Live",
-    overview:
-      "Maple Drive Partners is the marketing site for a retained executive search firm serving institutional asset managers and family offices. A refined, editorial experience that communicates four decades of relationships, absolute discretion and a highly selective partnership model.",
-  },
-  {
-    id: "dashboard",
-    name: "Dashboard Builder",
-    kind: "NO-CODE",
-    type: "Web app",
-    desc: "Drag-and-drop no-code dashboard builder",
-    img: "/images/no_code_dashboard_builder.png",
-    groups: ["code"],
-    v: "bars",
-    bg: "#FFFFFF",
-    stack: ["TypeScript", "React", "Tailwind CSS"],
-    href: "https://no-code-dashboard-builder-9ja4.vercel.app/",
-    year: "2025",
-    role: "Full-stack developer",
-    status: "Shipped",
-    overview:
-      "A drag-and-drop dashboard builder — fully customisable, with a live canvas that exports the result as clean, production-ready code.",
-  },
-  {
-    id: "lpbuilder",
-    name: "LP Builder",
-    kind: "NO-CODE",
-    type: "No-code builder · Web app",
-    desc: "No-code landing page builder, exports PHP",
-    img: "/images/no_code_landing_page_builder.png",
-    groups: ["code", "design"],
-    v: "type",
-    bg: "#0A0A0A",
-    fgc: "#F5F5F5",
-    gridc: "#1C1C1C",
-    stack: [],
-    href: "https://no-code-landing-page-builder.vercel.app/",
-    year: "2026",
-    role: "Design & development",
-    status: "Live",
-    overview:
-      "LP Builder is a no-code builder for real-estate campaign landing pages. A three-pane visual editor lets you edit every text, image, colour and font, then export a ready-to-upload folder of clean PHP — with built-in lead capture, UTM/GCLID tracking, Find & Replace for relaunches, and analytics integrations (gtag, GTM, Meta Pixel). No sign-up, no build step.",
-  },
-  {
-    id: "munimji",
-    name: "Munimji",
-    kind: "VOICE AI",
-    type: "Voice AI · Ledger",
-    desc: "Voice-first ledger for small businesses",
-    groups: ["code", "ai"],
-    v: "type",
-    bg: "#0A0A0A",
-    fgc: "#F5F5F5",
-    gridc: "#1C1C1C",
-    stack: ["TypeScript", "Next.js", "LLMs"],
-    href: "",
-    role: "Full-stack developer",
-    status: "In progress",
-    overview:
-      "Munimji is a voice-first ledger for small businesses. Spoken entries in Hindi, English or Hinglish are transcribed with speech-to-text and parsed by an LLM with tool calling into structured transactions (party, amount, credit or debit, date). Entries are stored in PostgreSQL with per-customer running balances, dues tracking and payment reminders, so a shopkeeper can keep accounts without typing.",
-  },
-  {
-    id: "webpforge",
-    name: "WebP Forge",
-    kind: "TOOL",
-    type: "Browser tool · Web app",
-    desc: "Batch image converter & compressor",
-    img: "/images/webpforge.jpg",
-    groups: ["code"],
-    v: "type",
-    bg: "#0A0A0A",
-    fgc: "#F5F5F5",
-    gridc: "#1C1C1C",
-    stack: [],
-    href: "https://image-converter-beryl-chi.vercel.app/",
-    year: "2026",
-    role: "Design & development",
-    status: "Live",
-    overview:
-      "WebP Forge is a browser-based image converter and compressor. Drop in a batch of images, set a quality target with ECO / BAL / PRO presets, and export optimised WebP — all client-side, with a live spectral preview of each result.",
-  },
-  {
-    id: "tipriyo",
-    name: "Tipriyo",
-    kind: "AI",
-    type: "AI · Virtual staging",
-    desc: "AI virtual staging with 7+ room styles",
-    img: "/images/tipriyo.png",
-    groups: ["design", "ai"],
-    v: "phones",
-    bg: "#1A1A1A",
-    stack: [],
-    href: "https://tipriyo.ai",
-    year: "2024",
-    role: "Design & development",
-    status: "Shipped",
-    overview:
-      "Tipriyo is an AI virtual staging app with 7+ room categories and styles, saving up to 90% of traditional staging cost. I designed the flows and shipped the interface.",
-  },
-  {
-    id: "docugen",
-    name: "Docu Gen",
-    kind: "AI",
-    type: "AI · Docs",
-    desc: "Document processing and summarization",
-    img: "/images/p12.webp",
-    groups: ["code", "ai"],
-    v: "type",
-    bg: "#EDEDED",
-    fgc: "#0A0A0A",
-    gridc: "#DCDCDC",
-    stack: ["LLMs", "Node.js"],
-    href: "https://docugen.ai",
-    year: "2026",
-    role: "Full-stack developer",
-    status: "Shipped",
-    overview:
-      "Docu Gen is an intelligent document processing and summarization tool that streamlines writing workflows with NLP and LLMs.",
-  },
-  {
-    id: "reamor",
-    name: "Reamor UI",
-    kind: "OPEN SOURCE",
-    type: "UI library",
-    desc: "Parallax animation library for React",
-    img: "/images/p1.webp",
-    groups: ["code", "design"],
-    v: "type",
-    bg: "#0A0A0A",
-    fgc: "#F5F5F5",
-    gridc: "#1C1C1C",
-    stack: ["React", "TypeScript"],
-    href: "https://reamor-ui.vercel.app/",
-    year: "2024",
-    role: "Creator",
-    status: "Shipped",
-    overview:
-      "Reamor UI is an open-source library that lets developers add smooth parallax animations to their interfaces with minimal setup.",
-  },
-];
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import ProjectCover from "@/components/ProjectCover";
+import ProjectTeardown from "@/components/teardown/ProjectTeardown";
+import PeekOverlay from "@/components/teardown/PeekOverlay";
+import { TEARDOWNS } from "@/lib/teardowns";
+import { PROJECTS as RAW, STACK, type Group } from "@/lib/projects";
 
 const FILTERS: { id: "all" | Group; label: string }[] = [
   { id: "all", label: "All" },
@@ -228,8 +22,20 @@ function primary(href: string) {
 }
 
 export default function ProjectsPage() {
+  // useSearchParams needs a Suspense boundary on a statically rendered page
+  return (
+    <Suspense fallback={null}>
+      <Projects />
+    </Suspense>
+  );
+}
+
+function Projects() {
+  // deep links from the Works grid: /projects?p=<id>
+  const linked = useSearchParams().get("p");
   const [filter, setFilter] = useState<"all" | Group>("all");
-  const [sel, setSel] = useState<string | null>(null);
+  const [sel, setSel] = useState<string | null>(linked && RAW.some((p) => p.id === linked) ? linked : null);
+
 
   const count = (g: "all" | Group) =>
     RAW.filter((p) => g === "all" || p.groups.includes(g as Group)).length;
@@ -249,7 +55,7 @@ export default function ProjectsPage() {
       } catch {}
     };
     return (
-      <div>
+      <div className="mx-auto w-full max-w-[1100px] px-5 md:px-8">
         <article className="pt-[72px]">
           <button
             type="button"
@@ -277,7 +83,7 @@ export default function ProjectsPage() {
             </svg>
             All projects
           </button>
-          <h1 className="bi d2 mt-6 text-[36px] font-medium leading-[1.2] tracking-[-0.02em]">
+          <h1 className="bi d2 mt-6 font-serif text-[clamp(48px,7vw,96px)] font-normal leading-[0.95] tracking-[-0.015em]">
             {selected.name}
           </h1>
           <div className="bi d3 mt-3.5 flex flex-wrap items-center text-[15px] font-medium">
@@ -334,7 +140,7 @@ export default function ProjectsPage() {
             className="relative overflow-hidden rounded-[20px] border border-[var(--line)]"
             style={{ aspectRatio: "16 / 9", background: selected.bg }}
           >
-            <Cover p={selected} />
+            <ProjectCover p={selected} />
           </div>
         </div>
 
@@ -358,9 +164,14 @@ export default function ProjectsPage() {
           </p>
         </section>
 
+        {TEARDOWNS[selected.id] && (
+          // keyed so switching projects starts the new teardown from zero
+          <ProjectTeardown key={selected.id} id={selected.id} spec={TEARDOWNS[selected.id]} />
+        )}
+
         {selected.stack.length > 0 && (
           <section aria-label="Project stack" className="pt-24">
-            <h2 className="rv mb-6 text-2xl font-medium tracking-[-0.015em]">
+            <h2 className="rv mb-6 font-serif text-[clamp(34px,4vw,48px)] font-normal leading-none tracking-[-0.01em]">
               Project stack
             </h2>
             <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-3.5 p-0">
@@ -390,23 +201,24 @@ export default function ProjectsPage() {
         )}
 
         <section aria-labelledby="more-h" className="pt-28">
-          <h2 id="more-h" className="rv mb-6 text-2xl font-medium tracking-[-0.015em]">
+          <h2 id="more-h" className="rv mb-6 font-serif text-[clamp(34px,4vw,48px)] font-normal leading-none tracking-[-0.01em]">
             More projects
           </h2>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-5">
+          <div className="plain grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-5 rounded-[20px] p-3">
             {more.map((m) => {
               return (
                 <button
                   key={m.id}
                   type="button"
                   onClick={() => open(m.id)}
-                  className="wcard rv block w-full border-0 bg-transparent p-0 text-left"
+                  className="wcard group rv block w-full border-0 bg-transparent p-0 text-left"
                 >
                   <div
                     className="frame relative overflow-hidden rounded-[18px] border border-[var(--line)]"
                     style={{ aspectRatio: "7 / 3", background: m.bg }}
                   >
-                    <Cover p={m} />
+                    <ProjectCover p={m} />
+                    <PeekOverlay id={m.id} />
                   </div>
                   <div className="pt-4">
                     <div className="text-base font-medium">{m.name}</div>
@@ -424,9 +236,9 @@ export default function ProjectsPage() {
   }
 
   return (
-    <div>
+    <div className="mx-auto w-full max-w-[1100px] px-5 md:px-8">
       <section className="pt-28">
-        <h1 className="bi d2 m-0 text-[36px] font-medium leading-[1.2] tracking-[-0.02em]">
+        <h1 className="bi d2 m-0 font-serif text-[clamp(48px,7vw,96px)] font-normal leading-[0.95] tracking-[-0.015em]">
           Projects &amp; experiments
         </h1>
         <p className="bi d3 mt-3 max-w-[620px] text-[17px] leading-[1.6] text-[var(--muted)]">
@@ -462,7 +274,7 @@ export default function ProjectsPage() {
       </section>
 
       <section aria-label="Project list" className="pt-10">
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-x-5 gap-y-8">
+        <div className="plain grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-x-5 gap-y-8 rounded-[20px] p-3">
           {visible.map((p) => (
             <button
               key={p.id}
@@ -474,13 +286,14 @@ export default function ProjectsPage() {
                 } catch {}
               }}
               aria-label={`Open ${p.name} project`}
-              className="wcard rv block w-full border-0 bg-transparent p-0 text-left"
+              className="wcard group rv block w-full border-0 bg-transparent p-0 text-left"
             >
               <div
                 className="frame relative overflow-hidden rounded-[18px] border border-[var(--line)]"
                 style={{ aspectRatio: "7 / 5", background: p.bg }}
               >
-                <Cover p={p} />
+                <ProjectCover p={p} />
+                <PeekOverlay id={p.id} />
               </div>
               <div className="pt-[18px]">
                 <div className="flex items-center justify-between gap-3">
@@ -505,28 +318,5 @@ export default function ProjectsPage() {
         </div>
       </section>
     </div>
-  );
-}
-
-function Cover({ p }: { p: Project }) {
-  if (p.img) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={p.img}
-        alt={p.name}
-        className="art absolute inset-0 h-full w-full object-cover object-top"
-        loading="lazy"
-      />
-    );
-  }
-  return (
-    <ProjectArt
-      variant={p.v}
-      name={p.name}
-      type={p.type}
-      fgc={p.fgc}
-      gridc={p.gridc}
-    />
   );
 }

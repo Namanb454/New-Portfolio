@@ -1,299 +1,180 @@
 import Image from "next/image";
 import Link from "next/link";
+import BlurLines from "@/components/day/BlurLines";
+import { EDUCATION, EXPERIENCE, SKILL_GROUPS } from "@/lib/profile";
 
-const askAbout = [
-  "Full-stack ownership (schema → deploy)",
-  "TypeScript, Next.js & NestJS",
-  "PostgreSQL & data modeling",
-  "Voice AI & multi-agent systems",
-  "RBAC & multi-cloud dashboards",
-  "Bikes, cricket & badminton",
-];
-const rightNow = [
-  "Full Stack AI Engineer at Growth Yari",
-  "Building GrowthYari, an AI voice hiring platform",
-  "AI-assisted engineering workflows",
-  "No-code builders (LP & dashboard)",
-  "Open to collaboration",
-  "Taking on freelance projects",
-];
-const numbers = [
-  { n: "2+", label: "Years of experience", invert: false },
-  { n: "20+", label: "Projects done", invert: false },
-  { n: "97", label: "Mobile Lighthouse", invert: false },
-  { n: "22", label: "Tools in my stack", invert: true },
-];
-const skills = [
-  "React / Next.js / TanStack Query",
-  "TypeScript / JavaScript (ES6+)",
-  "State management (Redux, Zustand)",
-  "Tailwind CSS & shadcn/ui",
-  "Node.js / Express / NestJS",
-  "FastAPI & Python",
-  "PostgreSQL / MongoDB / Supabase",
-  "REST API design, RBAC & auth",
-  "LLMs, RAG, LangChain & LangGraph",
-  "Voice AI (STT/TTS), MCPs & tool calling",
-  "AWS, Docker, GitHub Actions & CI/CD",
-];
+const LOGO_TONES = ["#f2a900", "#8b9bff", "#4fd1a1", "#ff8a65"];
 
-const monoHighlights = [
-  "Livspace E-commerce: built an integration proxy between Livspace's Shopify store and its internal designer workforce systems, routing orders through Shopify webhooks and keeping order status in real-time sync, which removed manual hand-offs.",
-  "Rebuilt the storefront in Shopify Liquid with a custom cost calculator and checkout flow integrated with third-party apps via webhooks, and set up an isolated catalog and conversion funnel to pilot a new product line.",
-  "Behealable: designed the full-stack architecture for a wellness booking platform (1:1 and group sessions) with a Next.js frontend and a Supabase + Node.js backend, using Zod for end-to-end validation.",
-  "Built the booking engine: real-time availability, conflict-free slot reservation, Stripe payments via webhooks, auto-generated Google Meet links and passwordless magic-link sign-in.",
-  "Designed a practitioner monetization module (profile setup, tiered pricing, event publishing) that took new practitioners from sign-up to accepting paid bookings in under 10 minutes.",
-];
-
-type Cat = "FE" | "BE" | "DB" | "LG" | "TL";
-const cats: Record<Cat, { label: string; tile: string; sw: string }> = {
-  FE: {
-    label: "Frontend",
-    tile: "bg-[var(--tile)] text-[var(--fg)]",
-    sw: "bg-[var(--tile)] border border-[var(--line)]",
-  },
-  BE: {
-    label: "Backend",
-    tile: "bg-transparent border-[1.5px] border-[var(--fg)] text-[var(--fg)]",
-    sw: "border-[1.5px] border-[var(--fg)]",
-  },
-  DB: {
-    label: "Data",
-    tile: "bg-[var(--fg)] text-[var(--bg)]",
-    sw: "bg-[var(--fg)]",
-  },
-  LG: {
-    label: "Languages",
-    tile: "bg-[var(--tile2)] text-[var(--fg)]",
-    sw: "bg-[var(--tile2)] border border-[var(--line)]",
-  },
-  TL: {
-    label: "Tools",
-    tile: "bg-transparent border-[1.5px] border-dashed border-[var(--subtle)] text-[var(--fg)]",
-    sw: "border-[1.5px] border-dashed border-[var(--subtle)]",
-  },
-};
-const stackList: [string, string, Cat][] = [
-  ["React", "Re", "FE"], ["Next.js", "Nx", "FE"], ["TanStack", "Tq", "FE"],
-  ["Redux", "Rx", "FE"], ["Zustand", "Zu", "FE"], ["Tailwind CSS", "Tw", "FE"],
-  ["Framer Motion", "Fm", "FE"], ["GraphQL", "Gq", "FE"], ["Node.js", "Nd", "BE"],
-  ["Express", "Ex", "BE"], ["NestJS", "Ns", "BE"], ["FastAPI", "Fa", "BE"],
-  ["PostgreSQL", "Pg", "DB"], ["MongoDB", "Mg", "DB"], ["Supabase", "Sb", "DB"],
-  ["TypeScript", "Ts", "LG"], ["JavaScript", "Js", "LG"], ["Python", "Py", "LG"],
-  ["C++", "Cp", "LG"], ["Git", "Gt", "TL"], ["Docker", "Dk", "TL"], ["AWS", "Aw", "TL"],
-];
-
-export default function AboutPage() {
+function Polaroids() {
   return (
-    <div>
-      <section className="pt-28">
-        <h1 className="bi d2 m-0 text-[36px] font-medium leading-[1.2] tracking-[-0.02em]">
-          About me
-        </h1>
-        <p className="bi d3 mt-3 max-w-[600px] text-[17px] leading-[1.6] text-[var(--muted)]">
-          Software engineer, product builder and occasional long-distance rider.
-        </p>
-      </section>
-
-      <figure
-        className="hero-photo relative mt-12 overflow-hidden rounded-[20px]"
-        style={{ aspectRatio: "16 / 9", background: "#1A1A1A" }}
-      >
-        <Image
-          src="/images/profile.png"
-          alt="Naman Bansal in a black tee against a dark backdrop"
-          fill
-          sizes="952px"
-          className="object-cover"
-          style={{ objectPosition: "50% 22%" }}
-        />
-        <figcaption className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[13px] text-[#F5F5F5] backdrop-blur-[10px]" style={{ background: "rgba(10,10,10,0.6)" }}>
-          <span className="h-1.5 w-1.5 rounded-full bg-[#F5F5F5]" />
-          Based in Delhi NCR, India
+    <div className="group relative h-[360px] w-[280px]">
+      <div className="absolute inset-0 rotate-[-9deg] rounded-[6px] bg-[#e9e6dd] shadow-[0_20px_40px_-20px_rgba(0,0,0,0.8)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-10 group-hover:rotate-[-14deg]" />
+      <div className="absolute inset-0 rotate-[5deg] rounded-[6px] bg-[#f3f1ea] shadow-[0_20px_40px_-20px_rgba(0,0,0,0.8)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-10 group-hover:rotate-[10deg]" />
+      <figure className="absolute inset-0 m-0 rotate-[-2deg] rounded-[6px] bg-white p-3 pb-14 shadow-[0_24px_48px_-18px_rgba(0,0,0,0.9)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-0">
+        <div className="relative h-full w-full overflow-hidden bg-[#ddd]">
+          <Image
+            src="/images/profile.png"
+            alt="Portrait of Naman Bansal"
+            fill
+            sizes="280px"
+            className="object-cover"
+            style={{ objectPosition: "50% 18%" }}
+          />
+        </div>
+        <figcaption className="absolute inset-x-0 bottom-3 text-center font-hand text-[26px] leading-none text-[#1c1c1c]">
+          the engineer, off duty ♡
         </figcaption>
       </figure>
+    </div>
+  );
+}
 
-      <section aria-labelledby="story-h" className="pt-24">
-        <h2 id="story-h" className="rv mb-7 text-2xl font-medium tracking-[-0.015em]">
-          Story
-        </h2>
-        <p className="rv mb-6 max-w-[680px] text-base leading-[1.75] text-[var(--muted)]">
-          Hey — I&apos;m Naman, a full-stack software engineer with 2+ years of
-          production experience and a strong bias for end-to-end ownership. I
-          currently build as a Full Stack AI Engineer at Growth Yari, and before that I was an SDE 1 at Star Estate, taking products from
-          database schema and API design through to frontend architecture and
-          deployment.
-        </p>
-        <p className="rv mb-6 max-w-[680px] text-base leading-[1.75] text-[var(--muted)]">
-          I specialise in the TypeScript ecosystem — Next.js, React, NestJS and
-          PostgreSQL — and care deeply about clean architecture, scalable data
-          modeling and performant, maintainable code. Along the way I&apos;ve
-          shipped platforms across proptech, cloud-cost, e-commerce and wellness.
-        </p>
-        <p className="rv m-0 max-w-[680px] text-base leading-[1.75] text-[var(--muted)]">
-          I&apos;m an early adopter of AI-first development, building custom
-          tooling and evals to ship faster without compromising quality. When
-          I&apos;m off the keyboard, I&apos;m usually out on my bike, playing
-          cricket, or on a badminton court.
-        </p>
+export default function Story() {
+  return (
+    <>
+      <section aria-labelledby="story-h" className="cell relative overflow-hidden">
+        <div className="moon-glow" aria-hidden="true" />
+        <div className="relative px-5 pb-10 pt-[26vh] md:px-8 md:pb-12 md:pt-[32vh]">
+          <BlurLines
+            as="h1"
+            id="story-h"
+            onMount
+            lines={["I build software that listens,", "thinks and ships, the kind", "people trust with real work"]}
+            className="max-w-[1050px] font-serif text-[clamp(38px,6.3vw,80px)] leading-[1.06] tracking-[-0.015em]"
+          />
+          <Link href="/book-a-call" className="gloss mt-9 h-12 px-5 text-[16px]">
+            Start a project with me
+            <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor" aria-hidden="true" className="opacity-70">
+              <path d="M0 0l10 6-10 6z" />
+            </svg>
+          </Link>
+        </div>
       </section>
 
-      <section aria-label="Interests" className="flex flex-wrap gap-10 pt-20">
-        {[
-          { h: "Ask me about", items: askAbout },
-          { h: "Right now", items: rightNow },
-        ].map((col) => (
-          <div key={col.h} className="rv flex-[1_1_260px]">
-            <h3 className="m-0 text-base font-medium">{col.h}</h3>
-            <ul className="m-0 mt-3 flex list-none flex-col gap-[9px] p-0 text-[15px] text-[var(--muted)]">
-              {col.items.map((i) => (
-                <li key={i}>{i}</li>
-              ))}
-            </ul>
+      <section aria-labelledby="got-here-h" className="cell plain grid md:grid-cols-2">
+        <div className="border-b border-[var(--line)] p-6 md:border-b-0 md:border-r md:p-8">
+          <h2 id="got-here-h" className="lined -mx-6 -mt-6 border-b border-[var(--line)] px-6 py-5 font-serif md:-mx-8 md:-mt-8 md:px-8 text-[19px] font-normal italic text-[var(--fg)]">
+            How I got here
+          </h2>
+          <div className="mt-5 flex flex-col gap-4 text-[16px] leading-[1.7] text-[var(--muted)]">
+            <p className="m-0">
+              I&apos;m Naman, a full-stack engineer based in Delhi NCR. I studied Information Technology at GGSIPU, picked up
+              a couple of hackathon wins along the way (1st at Innovation Invasion, runner-up at NASA Space Apps), and found
+              that what I love most is taking an idea all the way to something people use.
+            </p>
+            <p className="m-0">
+              Over the last 2+ years I&apos;ve shipped e-commerce at Mono, cloud-cost observability at XEqualTo and
+              multi-agent proptech at Star Estate. Today I&apos;m an AI Full Stack Engineer at GrowthYari, building real-time
+              voice AI for hiring assessments.
+            </p>
+            <p className="m-0">
+              Off the keyboard, you&apos;ll find me on long bike rides, playing cricket, or on a badminton court.
+            </p>
           </div>
-        ))}
+        </div>
+        <div className="flex min-h-[460px] items-center justify-center p-10">
+          <Polaroids />
+        </div>
       </section>
 
-      <section aria-label="By the numbers" className="pt-24">
-        <div className="rv grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-4">
-          {numbers.map((x) => (
+      <section aria-labelledby="roles-h" className="cell plain grid md:grid-cols-2">
+        <div className="border-b border-[var(--line)] p-3 md:border-b-0 md:border-r md:p-4">
+          <h2 id="roles-h" className="sr-only">
+            Experience
+          </h2>
+          <ul className="m-0 list-none p-0">
+            {EXPERIENCE.map((r, i) => (
+              <li key={r.company} className="border-b border-[var(--line)] last:border-b-0">
+                <details className="group">
+                  <summary className="flex cursor-pointer list-none items-center gap-4 rounded-xl px-3 py-4 transition-colors hover:bg-[var(--tile)] [&::-webkit-details-marker]:hidden">
+                    <span
+                      aria-hidden="true"
+                      className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[15px] font-semibold text-[#0b0d14]"
+                      style={{ background: LOGO_TONES[i % LOGO_TONES.length] }}
+                    >
+                      {r.company.slice(0, 1)}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[15.5px] text-[var(--fg)]">{r.role.replace(" · Contract", "")}</span>
+                      <span className="block text-[14px] text-[var(--subtle)]">at {r.company}</span>
+                    </span>
+                    <span className="hidden shrink-0 text-[14px] text-[var(--subtle)] sm:block">{r.dates}</span>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      aria-hidden="true"
+                      className="shrink-0 text-[var(--subtle)] transition-transform duration-300 group-open:rotate-45"
+                    >
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </summary>
+                  <div className="px-3 pb-5 pl-[76px]">
+                    <p className="m-0 text-[14px] text-[var(--subtle)] sm:hidden">{r.dates}</p>
+                    <ul className="m-0 mt-1 flex list-none flex-col gap-2 p-0 text-[14px] leading-[1.6] text-[var(--muted)]">
+                      {r.highlights.map((h) => (
+                        <li key={h}>{h}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </details>
+              </li>
+            ))}
+            <li className="flex items-center gap-4 px-3 py-4">
+              <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--line)] text-[13px] text-[var(--muted)]">
+                IT
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15.5px] text-[var(--fg)]">{EDUCATION.degree}</span>
+                <span className="block text-[14px] text-[var(--subtle)]">at {EDUCATION.school}</span>
+              </span>
+              <span className="shrink-0 text-[14px] text-[var(--subtle)]">{EDUCATION.dates}</span>
+            </li>
+          </ul>
+        </div>
+        <div className="p-6 md:p-8">
+          <h2 className="lined -mx-6 -mt-6 border-b border-[var(--line)] px-6 py-5 font-serif md:-mx-8 md:-mt-8 md:px-8 text-[19px] font-normal italic text-[var(--fg)]">Where I stand</h2>
+          <div className="mt-5 flex flex-col gap-4 text-[16px] leading-[1.7] text-[var(--muted)]">
+            <p className="m-0">
+              I own products end to end, from database schema and APIs to frontend and deployment, mostly in the TypeScript
+              ecosystem: Next.js, React, NestJS and PostgreSQL.
+            </p>
+            <p className="m-0">
+              I&apos;m an early adopter of AI-first development. I build custom tooling and evals so I can ship faster without
+              lowering the bar, and I&apos;m happiest on problems where voice, agents and real users meet.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="tools-h" className="cell plain">
+        <h2 id="tools-h" className="lined m-0 border-b border-[var(--line)] px-6 py-5 font-serif text-[19px] font-normal italic text-[var(--fg)] md:px-8">
+          Tools I reach for
+        </h2>
+        <dl className="m-0">
+          {SKILL_GROUPS.map((g, i) => (
             <div
-              key={x.label}
-              className="rounded-[18px] p-6"
-              style={{
-                background: x.invert ? "var(--fg)" : "var(--tile)",
-                color: x.invert ? "var(--bg)" : undefined,
-              }}
+              key={g.group}
+              className={`grid gap-3 px-6 py-5 md:grid-cols-[180px_1fr] md:px-8 ${i < SKILL_GROUPS.length - 1 ? "border-b border-[var(--line)]" : ""}`}
             >
-              <div className="text-[40px] font-medium tracking-[-0.04em]">
-                {x.n}
-              </div>
-              <div
-                className="mt-1 text-sm"
-                style={{ color: x.invert ? undefined : "var(--muted)", opacity: x.invert ? 0.7 : 1 }}
-              >
-                {x.label}
-              </div>
+              <dt className="pt-1.5 text-[14px] text-[var(--subtle)]">{g.group}</dt>
+              <dd className="m-0">
+                <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                  {g.items.map((s) => (
+                    <li key={s} className="rounded-[9px] border border-[var(--line)] bg-[var(--tile)] px-3 py-1.5 text-[14px] text-[var(--muted)]">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
-
-      <section aria-labelledby="stack-h" className="pt-32">
-        <div className="rv mb-6 flex flex-wrap items-baseline justify-between gap-4">
-          <h2 id="stack-h" className="m-0 text-2xl font-medium tracking-[-0.015em]">
-            My stack
-          </h2>
-          <div className="flex flex-wrap gap-4 text-xs text-[var(--muted)]">
-            {(Object.keys(cats) as Cat[]).map((k) => (
-              <span key={k} className="inline-flex items-center gap-1.5">
-                <span className={`inline-block h-3 w-3 rounded ${cats[k].sw}`} />
-                {cats[k].label}
-              </span>
-            ))}
-          </div>
-        </div>
-        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-3 p-0">
-          {stackList.map(([name, sym, cat], i) => (
-            <li
-              key={name}
-              title={name}
-              className={`tile-rot rv flex flex-col justify-between rounded-[18px] p-2.5 px-3 ${cats[cat].tile}`}
-              style={{ aspectRatio: "1" }}
-            >
-              <span className="flex justify-between font-mono text-[10px] opacity-60">
-                <span>{(i < 9 ? "0" : "") + (i + 1)}</span>
-                <span>{cat}</span>
-              </span>
-              <span className="text-center text-[28px] font-medium leading-none tracking-[-0.03em]">
-                {sym}
-              </span>
-              <span className="truncate text-center text-[11px] opacity-75">
-                {name}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="exp-h" className="pt-32">
-        <h2 id="exp-h" className="rv mb-7 text-2xl font-medium tracking-[-0.015em]">
-          Experience
-        </h2>
-        <div className="flex flex-wrap gap-10">
-          <div className="flex flex-[1_1_260px] flex-col gap-7">
-            {[
-              ["Star Estate", "SDE 1", "Feb 2026 – Nov 2026"],
-              ["Growth Yari", "Full Stack AI Engineer · Contract", "Nov 2026 – Present"],
-              ["XEqualTo", "Full Stack Developer · Contract", "Apr 2025 – Apr 2026"],
-              ["Mono", "SDE", "May 2025 – Feb 2026"],
-              ["GGSIPU, Delhi", "B.Tech, Information Technology", "May 2025"],
-            ].map(([a, b, c]) => (
-              <div key={a} className="rv">
-                <div className="text-base font-medium">{a}</div>
-                <div className="mt-2 text-[15px] text-[var(--subtle)]">{b}</div>
-                <div className="mt-1.5 text-[15px] text-[var(--subtle)]">{c}</div>
-                {a === "Mono" && (
-                  <ul className="m-0 mt-3 flex list-none flex-col gap-2.5 p-0 text-sm leading-[1.6] text-[var(--muted)]">
-                    {monoHighlights.map((h) => (
-                      <li key={h}>{h}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
-          </div>
-          <div className="rv flex-[1_1_300px]">
-            <div className="text-base font-medium">Skills</div>
-            <ul className="m-0 mt-2 flex list-none flex-col gap-[9px] p-0 text-[15px] text-[var(--muted)]">
-              {skills.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="cta-h"
-        className="rv mt-32 flex flex-wrap items-end justify-between gap-7 rounded-[24px] p-[clamp(28px,5vw,56px)]"
-        style={{ background: "var(--fg)", color: "var(--bg)" }}
-      >
-        <div className="flex-[1_1_360px]">
-          <h2
-            id="cta-h"
-            className="m-0 font-medium leading-[1.1] tracking-[-0.03em]"
-            style={{ fontSize: "clamp(28px,3.6vw,40px)" }}
-          >
-            Have a project in mind?
-          </h2>
-          <p className="mt-3.5 max-w-[460px] text-base leading-[1.6] opacity-70">
-            SaaS products, web and mobile apps, AI agents &amp; chatbots, or a
-            consultation — tell me what you&apos;re building.
-          </p>
-        </div>
-        <Link
-          href="/book-a-call"
-          className="va inline-flex min-h-[52px] items-center gap-2.5 rounded-full px-6 text-[15px] font-medium"
-          style={{ background: "var(--bg)", color: "var(--fg)" }}
-        >
-          Book a call
-          <svg
-            className="ar"
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M7 17 17 7M8 7h9v9" />
-          </svg>
-        </Link>
-      </section>
-    </div>
+    </>
   );
 }
