@@ -27,7 +27,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Naman Bansal — Full Stack & AI Engineer",
   description:
-    "Full-stack Software Engineer at Star Estate — shipping AI-first products end to end, from database schema and API design to frontend and deploy.",
+    "Full Stack AI Engineer at Growth Yari — shipping AI-first products end to end, from database schema and API design to frontend and deploy.",
 };
 
 export default function RootLayout({

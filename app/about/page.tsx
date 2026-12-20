@@ -5,20 +5,20 @@ const askAbout = [
   "Full-stack ownership (schema → deploy)",
   "TypeScript, Next.js & NestJS",
   "PostgreSQL & data modeling",
-  "AI-first development & evals",
+  "Voice AI & multi-agent systems",
   "RBAC & multi-cloud dashboards",
   "Bikes, cricket & badminton",
 ];
 const rightNow = [
-  "SDE 1 at Star Estate",
-  "Building PropAdvise",
+  "Full Stack AI Engineer at Growth Yari",
+  "Building GrowthYari, an AI voice hiring platform",
   "AI-assisted engineering workflows",
   "No-code builders (LP & dashboard)",
   "Open to collaboration",
   "Taking on freelance projects",
 ];
 const numbers = [
-  { n: "1.6+", label: "Years of experience", invert: false },
+  { n: "2+", label: "Years of experience", invert: false },
   { n: "20+", label: "Projects done", invert: false },
   { n: "97", label: "Mobile Lighthouse", invert: false },
   { n: "22", label: "Tools in my stack", invert: true },
@@ -32,8 +32,17 @@ const skills = [
   "FastAPI & Python",
   "PostgreSQL / MongoDB / Supabase",
   "REST API design, RBAC & auth",
-  "AI-assisted dev, OpenAI & Claude APIs",
-  "Git, Docker, CI/CD & Vercel",
+  "LLMs, RAG, LangChain & LangGraph",
+  "Voice AI (STT/TTS), MCPs & tool calling",
+  "AWS, Docker, GitHub Actions & CI/CD",
+];
+
+const monoHighlights = [
+  "Livspace E-commerce: built an integration proxy between Livspace's Shopify store and its internal designer workforce systems, routing orders through Shopify webhooks and keeping order status in real-time sync, which removed manual hand-offs.",
+  "Rebuilt the storefront in Shopify Liquid with a custom cost calculator and checkout flow integrated with third-party apps via webhooks, and set up an isolated catalog and conversion funnel to pilot a new product line.",
+  "Behealable: designed the full-stack architecture for a wellness booking platform (1:1 and group sessions) with a Next.js frontend and a Supabase + Node.js backend, using Zod for end-to-end validation.",
+  "Built the booking engine: real-time availability, conflict-free slot reservation, Stripe payments via webhooks, auto-generated Google Meet links and passwordless magic-link sign-in.",
+  "Designed a practitioner monetization module (profile setup, tiered pricing, event publishing) that took new practitioners from sign-up to accepting paid bookings in under 10 minutes.",
 ];
 
 type Cat = "FE" | "BE" | "DB" | "LG" | "TL";
@@ -109,9 +118,9 @@ export default function AboutPage() {
           Story
         </h2>
         <p className="rv mb-6 max-w-[680px] text-base leading-[1.75] text-[var(--muted)]">
-          Hey — I&apos;m Naman, a full-stack software engineer with 1.6+ years of
+          Hey — I&apos;m Naman, a full-stack software engineer with 2+ years of
           production experience and a strong bias for end-to-end ownership. I
-          currently build at Star Estate as an SDE 1, taking products from
+          currently build as a Full Stack AI Engineer at Growth Yari, and before that I was an SDE 1 at Star Estate, taking products from
           database schema and API design through to frontend architecture and
           deployment.
         </p>
@@ -214,15 +223,23 @@ export default function AboutPage() {
         <div className="flex flex-wrap gap-10">
           <div className="flex flex-[1_1_260px] flex-col gap-7">
             {[
-              ["Star Estate", "SDE 1", "Feb 2026 – Present"],
+              ["Star Estate", "SDE 1", "Feb 2026 – Nov 2026"],
+              ["Growth Yari", "Full Stack AI Engineer · Contract", "Nov 2026 – Present"],
               ["XEqualTo", "Full Stack Developer · Contract", "Apr 2025 – Apr 2026"],
               ["Mono", "SDE", "May 2025 – Feb 2026"],
-              ["GGSIPU, Delhi", "B.Tech, Information Technology", "2021 – 2025"],
+              ["GGSIPU, Delhi", "B.Tech, Information Technology", "May 2025"],
             ].map(([a, b, c]) => (
               <div key={a} className="rv">
                 <div className="text-base font-medium">{a}</div>
                 <div className="mt-2 text-[15px] text-[var(--subtle)]">{b}</div>
                 <div className="mt-1.5 text-[15px] text-[var(--subtle)]">{c}</div>
+                {a === "Mono" && (
+                  <ul className="m-0 mt-3 flex list-none flex-col gap-2.5 p-0 text-sm leading-[1.6] text-[var(--muted)]">
+                    {monoHighlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>
