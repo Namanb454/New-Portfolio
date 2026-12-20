@@ -1,21 +1,28 @@
 import type { Metadata } from "next";
-import { Funnel_Sans, Inter, JetBrains_Mono } from "next/font/google";
+import { Caveat, Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SmoothScroll from "@/components/SmoothScroll";
+import RouteShell from "@/components/RouteShell";
 import { Toaster } from "@/components/ui/sonner";
 
-const funnel = Funnel_Sans({
-  variable: "--font-funnel",
+const serif = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
 });
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+});
+
+const hand = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  weight: ["500"],
 });
 
 const jetbrains = JetBrains_Mono({
@@ -27,7 +34,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Naman Bansal — Full Stack & AI Engineer",
   description:
-    "Full Stack AI Engineer at Growth Yari — shipping AI-first products end to end, from database schema and API design to frontend and deploy.",
+    "AI Full Stack Engineer at GrowthYari — shipping voice AI, multi-agent systems and full-stack products end to end, from database schema to deploy.",
 };
 
 export default function RootLayout({
@@ -38,14 +45,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${funnel.variable} ${inter.variable} ${jetbrains.variable} antialiased`}
+        className={`${serif.variable} ${inter.variable} ${hand.variable} ${jetbrains.variable} antialiased`}
       >
         <ThemeProvider>
-          <div className="mx-auto max-w-[952px] px-4">
-            <Navbar />
-            <main>{children}</main>
-            <Footer />
-          </div>
+          <SmoothScroll>
+            <RouteShell>{children}</RouteShell>
+          </SmoothScroll>
           <Toaster />
         </ThemeProvider>
       </body>

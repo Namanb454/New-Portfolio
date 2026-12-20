@@ -63,9 +63,9 @@ export default function GalleryPage() {
   const cur = open >= 0 && open < shown.length ? shown[open] : null;
 
   return (
-    <div>
+    <div className="mx-auto w-full max-w-[1100px] px-5 md:px-8">
       <section className="pt-28">
-        <h1 className="bi d2 m-0 text-[36px] font-medium leading-[1.2] tracking-[-0.02em]">
+        <h1 className="bi d2 m-0 font-serif text-[clamp(48px,7vw,96px)] font-normal leading-[0.95] tracking-[-0.015em]">
           Design gallery
         </h1>
         <p className="bi d3 mt-3 max-w-[620px] text-[17px] leading-[1.6] text-[var(--muted)]">
@@ -155,6 +155,7 @@ export default function GalleryPage() {
       {cur && (
         <div
           className="lb fixed inset-0 z-[60] flex flex-col items-center justify-center gap-5 p-6"
+          data-lenis-prevent
           role="dialog"
           aria-modal="true"
           aria-label={cur.title}

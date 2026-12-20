@@ -34,7 +34,7 @@ const CELLS = build404();
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[70vh] flex-col items-center justify-center py-16 text-center">
+    <div className="mx-auto w-full max-w-[1100px] px-5 md:px-8 flex min-h-[80vh] flex-col items-center justify-center py-24 text-center">
       <div
         role="img"
         aria-label="404"
@@ -52,7 +52,7 @@ export default function NotFound() {
           />
         ))}
       </div>
-      <h1 className="bi d2 mt-12 text-[36px] font-medium tracking-[-0.02em]">
+      <h1 className="bi d2 mt-12 font-serif text-[clamp(48px,7vw,96px)] font-normal leading-[0.95] tracking-[-0.015em]">
         Page not found
       </h1>
       <p className="bi d3 mt-3 text-[17px] leading-[1.6] text-[var(--muted)]">

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 const GOOGLE_SCRIPT_URL = process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL ?? "";
@@ -124,11 +124,11 @@ export default function BookACallPage() {
   }
 
   return (
-    <div className="pt-28">
+    <div className="mx-auto w-full max-w-[1100px] px-5 md:px-8 pt-28">
       <div className="flex flex-wrap items-start gap-14">
         {/* LEFT */}
         <section aria-labelledby="bk-h" className="min-w-0 flex-[1_1_300px]">
-          <h1 id="bk-h" className="bi d2 m-0 text-[36px] font-medium leading-[1.2] tracking-[-0.02em]">
+          <h1 id="bk-h" className="bi d2 m-0 font-serif text-[clamp(48px,7vw,96px)] font-normal leading-[0.95] tracking-[-0.015em]">
             Let&apos;s talk.
           </h1>
           <p className="bi d3 mt-3 text-[17px] leading-[1.6] text-[var(--muted)]">
@@ -357,7 +357,7 @@ export default function BookACallPage() {
 
       {/* FAQ */}
       <section aria-labelledby="faq-h" className="pt-32">
-        <h2 id="faq-h" className="rv mb-6 text-2xl font-medium tracking-[-0.015em]">
+        <h2 id="faq-h" className="rv mb-6 font-serif text-[clamp(34px,4vw,48px)] font-normal leading-none tracking-[-0.01em]">
           Questions
         </h2>
         <div className="rv border-t border-[var(--line)]">
