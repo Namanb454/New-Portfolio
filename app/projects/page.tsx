@@ -118,6 +118,24 @@ const RAW: Project[] = [
       "LP Builder is a no-code builder for real-estate campaign landing pages. A three-pane visual editor lets you edit every text, image, colour and font, then export a ready-to-upload folder of clean PHP — with built-in lead capture, UTM/GCLID tracking, Find & Replace for relaunches, and analytics integrations (gtag, GTM, Meta Pixel). No sign-up, no build step.",
   },
   {
+    id: "munimji",
+    name: "Munimji",
+    kind: "VOICE AI",
+    type: "Voice AI · Ledger",
+    desc: "Voice-first ledger for small businesses",
+    groups: ["code", "ai"],
+    v: "type",
+    bg: "#0A0A0A",
+    fgc: "#F5F5F5",
+    gridc: "#1C1C1C",
+    stack: ["TypeScript", "Next.js", "LLMs"],
+    href: "",
+    role: "Full-stack developer",
+    status: "In progress",
+    overview:
+      "Munimji is a voice-first ledger for small businesses. Spoken entries in Hindi, English or Hinglish are transcribed with speech-to-text and parsed by an LLM with tool calling into structured transactions (party, amount, credit or debit, date). Entries are stored in PostgreSQL with per-customer running balances, dues tracking and payment reminders, so a shopkeeper can keep accounts without typing.",
+  },
+  {
     id: "webpforge",
     name: "WebP Forge",
     kind: "TOOL",
@@ -263,28 +281,32 @@ export default function ProjectsPage() {
             {selected.name}
           </h1>
           <div className="bi d3 mt-3.5 flex flex-wrap items-center text-[15px] font-medium">
-            <a
-              href={selected.href}
-              target="_blank"
-              rel="noreferrer"
-              className="va inline-flex items-center gap-1.5 pr-3.5"
-            >
-              <span className="ul">{primary(selected.href)}</span>
-              <svg
-                className="ar"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                aria-hidden="true"
+            {selected.href && (
+              <a
+                href={selected.href}
+                target="_blank"
+                rel="noreferrer"
+                className="va inline-flex items-center gap-1.5 pr-3.5"
               >
-                <path d="M7 17 17 7M8 7h9v9" />
-              </svg>
-            </a>
-            <span aria-hidden className="h-3.5 w-px bg-[var(--line)]" />
+                <span className="ul">{primary(selected.href)}</span>
+                <svg
+                  className="ar"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
+              </a>
+            )}
+            {selected.href && (
+              <span aria-hidden className="h-3.5 w-px bg-[var(--line)]" />
+            )}
             <Link
               href="/book-a-call"
               className="va inline-flex items-center gap-1.5 pl-3.5 text-[var(--muted)]"

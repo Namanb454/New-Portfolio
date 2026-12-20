@@ -37,6 +37,14 @@ const skills = [
   "AWS, Docker, GitHub Actions & CI/CD",
 ];
 
+const monoHighlights = [
+  "Livspace E-commerce: built an integration proxy between Livspace's Shopify store and its internal designer workforce systems, routing orders through Shopify webhooks and keeping order status in real-time sync, which removed manual hand-offs.",
+  "Rebuilt the storefront in Shopify Liquid with a custom cost calculator and checkout flow integrated with third-party apps via webhooks, and set up an isolated catalog and conversion funnel to pilot a new product line.",
+  "Behealable: designed the full-stack architecture for a wellness booking platform (1:1 and group sessions) with a Next.js frontend and a Supabase + Node.js backend, using Zod for end-to-end validation.",
+  "Built the booking engine: real-time availability, conflict-free slot reservation, Stripe payments via webhooks, auto-generated Google Meet links and passwordless magic-link sign-in.",
+  "Designed a practitioner monetization module (profile setup, tiered pricing, event publishing) that took new practitioners from sign-up to accepting paid bookings in under 10 minutes.",
+];
+
 type Cat = "FE" | "BE" | "DB" | "LG" | "TL";
 const cats: Record<Cat, { label: string; tile: string; sw: string }> = {
   FE: {
@@ -225,6 +233,13 @@ export default function AboutPage() {
                 <div className="text-base font-medium">{a}</div>
                 <div className="mt-2 text-[15px] text-[var(--subtle)]">{b}</div>
                 <div className="mt-1.5 text-[15px] text-[var(--subtle)]">{c}</div>
+                {a === "Mono" && (
+                  <ul className="m-0 mt-3 flex list-none flex-col gap-2.5 p-0 text-sm leading-[1.6] text-[var(--muted)]">
+                    {monoHighlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>
