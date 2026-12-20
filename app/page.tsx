@@ -76,8 +76,9 @@ const skills = [
   "FastAPI & Python",
   "PostgreSQL / MongoDB / Supabase",
   "REST API design, RBAC & auth",
-  "AI-assisted dev, OpenAI & Claude APIs",
-  "Git, Docker, CI/CD & Vercel",
+  "LLMs, RAG, LangChain & LangGraph",
+  "Voice AI (STT/TTS), MCPs & tool calling",
+  "AWS, Docker, GitHub Actions & CI/CD",
 ];
 
 const explorations = [
@@ -237,7 +238,7 @@ export default function Home() {
         </h2>
         <p className="rv mb-7 max-w-[680px] text-base leading-[1.75] text-[var(--muted)]">
           I&apos;m a full-stack software engineer, now a Full Stack AI Engineer at Growth Yari, with
-          1.6+ years of production experience and a bias for end-to-end ownership
+          2+ years of production experience and a bias for end-to-end ownership
           — from database schema and API design to frontend architecture and
           deployment.
         </p>
