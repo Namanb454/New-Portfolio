@@ -119,7 +119,7 @@ export default function Home() {
           Hi, I&apos;m Naman
         </h1>
         <p className="bi d4 mt-3 max-w-[600px] text-[17px] leading-[1.6] text-[var(--muted)]">
-          Full-stack Software Engineer at Star Estate, shipping AI-first products
+          Full Stack AI Engineer at Growth Yari, shipping AI-first products
           end to end — from database schema and API design to frontend and
           deploy.
         </p>
@@ -236,7 +236,7 @@ export default function Home() {
           About
         </h2>
         <p className="rv mb-7 max-w-[680px] text-base leading-[1.75] text-[var(--muted)]">
-          I&apos;m a full-stack software engineer at Star Estate (SDE 1) with
+          I&apos;m a full-stack software engineer, now a Full Stack AI Engineer at Growth Yari, with
           1.6+ years of production experience and a bias for end-to-end ownership
           — from database schema and API design to frontend architecture and
           deployment.
@@ -362,7 +362,16 @@ export default function Home() {
               <div className="text-base font-medium">Star Estate</div>
               <div className="mt-2 text-[15px] text-[var(--subtle)]">SDE 1</div>
               <div className="mt-1.5 text-[15px] text-[var(--subtle)]">
-                Feb 2026 – Present
+                Feb 2026 – Nov 2026
+              </div>
+            </div>
+            <div className="rv">
+              <div className="text-base font-medium">Growth Yari</div>
+              <div className="mt-2 text-[15px] text-[var(--subtle)]">
+                Full Stack AI Engineer · Contract
+              </div>
+              <div className="mt-1.5 text-[15px] text-[var(--subtle)]">
+                Nov 2026 – Present
               </div>
             </div>
             <div className="rv">

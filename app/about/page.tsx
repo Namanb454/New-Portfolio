@@ -10,7 +10,7 @@ const askAbout = [
   "Bikes, cricket & badminton",
 ];
 const rightNow = [
-  "SDE 1 at Star Estate",
+  "Full Stack AI Engineer at Growth Yari",
   "Building PropAdvise",
   "AI-assisted engineering workflows",
   "No-code builders (LP & dashboard)",
@@ -111,7 +111,7 @@ export default function AboutPage() {
         <p className="rv mb-6 max-w-[680px] text-base leading-[1.75] text-[var(--muted)]">
           Hey — I&apos;m Naman, a full-stack software engineer with 1.6+ years of
           production experience and a strong bias for end-to-end ownership. I
-          currently build at Star Estate as an SDE 1, taking products from
+          currently build as a Full Stack AI Engineer at Growth Yari, and before that I was an SDE 1 at Star Estate, taking products from
           database schema and API design through to frontend architecture and
           deployment.
         </p>
@@ -214,7 +214,8 @@ export default function AboutPage() {
         <div className="flex flex-wrap gap-10">
           <div className="flex flex-[1_1_260px] flex-col gap-7">
             {[
-              ["Star Estate", "SDE 1", "Feb 2026 – Present"],
+              ["Star Estate", "SDE 1", "Feb 2026 – Nov 2026"],
+              ["Growth Yari", "Full Stack AI Engineer · Contract", "Nov 2026 – Present"],
               ["XEqualTo", "Full Stack Developer · Contract", "Apr 2025 – Apr 2026"],
               ["Mono", "SDE", "May 2025 – Feb 2026"],
               ["GGSIPU, Delhi", "B.Tech, Information Technology", "2021 – 2025"],
