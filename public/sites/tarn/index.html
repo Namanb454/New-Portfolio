@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarn lake houses</title>
+<meta name="claude:search" content="Landing page for Tarn, a fictional architecture studio that designs houses on lakes. Scrolling cuts a realistic 3D house down to its floor plan, then walks through the living room, kitchen and bedroom and out over the water as the day passes. Visitors can step into any room, change the walls and floor, move the sun and touch the lake.">
+<meta name="description" content="Tarn is an architecture studio for houses on the water. Walk through one, from first light to dark.">
+<meta name="theme-color" content="#10171a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<a class="skip" href="#try">Skip the walk through the house</a>
+<header class="nav" id="nav">
+  <a class="logo" href="#top">Tarn</a>
+  <nav aria-label="Main"><a href="#try">Try the house</a><a href="#work">How we work</a></nav>
+  <a class="btn small" href="#start">Tell us about your land</a>
+</header>
+<main>
+<section class="walk" id="top" aria-label="A walk through a lake house">
+  <div class="stage" id="stage">
+    <div class="cap hero" data-in="-1" data-out=".22">
+      <h1>We design houses that sit on the water</h1>
+      <p>This one has four rooms and a jetty. Scroll to walk through it.</p>
+    </div>
+    <div class="cap plan" data-in=".98" data-out="1.42"><h2>It starts as a plan</h2><p>Every room gets the lake. The long wall at the back keeps out the wind and the road.</p></div>
+    <div class="labels" id="labels" aria-hidden="true"></div>
+    <div class="cap living" data-in="2.12" data-out="2.5"><h2>Morning comes in low</h2><p>The roof reaches out just far enough. It lets in September sun and keeps out July.</p></div>
+    <div class="cap kitchen" data-in="3" data-out="3.35"><h2>Eight at the table</h2><p>One panel of glass slides away and lunch moves outside.</p></div>
+    <div class="cap bed" data-in="4.18" data-out="4.5"><h2>The bath has the best view</h2></div>
+    <div class="cap end" data-in="5.3" data-out="99"><h2>Then the lamps come on</h2><a class="btn" href="#try">Now you try</a></div>
+    <div class="where" id="where"><output id="clock"></output></div>
+  </div>
+</section>
+
+<section class="try" id="try" aria-label="Try the house">
+  <h2>Move in for a minute</h2>
+  <p class="hint" id="hint">Drag to look around</p>
+  <div class="panel">
+    <div class="rooms"><div id="pick"></div><p id="room" role="status"></p></div>
+    <fieldset id="walls"><legend>Walls</legend></fieldset>
+    <fieldset id="floors"><legend>Floor</legend></fieldset>
+    <label class="time" for="hour"><span>Time <b id="hourT"></b></span><input id="hour" type="range" min="5.5" max="20.5" step=".05" value="8.9"></label>
+  </div>
+</section>
+
+<section class="work" id="work" aria-label="How we work">
+  <div class="sheet">
+    <h2>How a house gets built</h2>
+    <div class="elev" id="elev"><svg id="draw" viewBox="-21 -9.4 42 14" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+    <ol id="stages">
+      <li><b>First month</b><h3>We walk your land</h3><p>We visit in the morning and again at dusk, and mark where the sun and wind come from.</p></li>
+      <li><b>Months 2 to 4</b><h3>We draw the shape</h3><p>Three options as models you can hold. You choose one and we argue about the kitchen.</p></li>
+      <li><b>Months 5 to 9</b><h3>We draw every joint</h3><p>Permits, prices and a full set of drawings. You know the cost before anyone digs.</p></li>
+      <li><b>The next 14 months</b><h3>We build it</h3><p>One of us is on site every week until you have the keys.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="start" id="start">
+  <div class="col">
+    <h2>Where’s your water?</h2>
+    <form id="form" novalidate>
+      <div><label for="land">Lake, river or coast, and the nearest town</label><input id="land" autocomplete="off"></div>
+      <div><label for="mail">Your email</label><input id="mail" type="email" autocomplete="email"></div>
+      <button class="btn">Ask for a first visit</button>
+    </form>
+    <p id="msg" role="status"></p>
+  </div>
+  <footer><b>Tarn</b><p>Concept project for a fictional studio.</p></footer>
+</section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

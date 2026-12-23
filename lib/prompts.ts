@@ -120,4 +120,49 @@ INTERACTION AND QUALITY
 - Write short, plain, specific copy. No invented testimonials, customer logos or statistics.
 
 When it's built, take screenshots of every section on desktop and mobile. Fix anything that looks fake, blurry, cropped or overlapping before you finish.`,
+  tarn: `Build a premium, realistic landing page for a fictional architecture studio called "Tarn" that designs houses on lakes. The big idea: scrolling walks the visitor through one house while a whole day passes, from blue hour to dark.
+
+LOOK
+- It must look like a real architecture film. No cartoon, flat or illustrated style, and no toy-like shapes.
+- No photos, stock images or video. Everything is real-time 3D made with Three.js and custom shaders.
+- The house: a long, low glass pavilion on a timber terrace over the water, a board-marked concrete wall along the back, and a dark burnt-timber bedroom box resting across the roof. Add a courtyard tree and a jetty. Model it in metres, at true scale.
+- Furnish it properly: sofa, bookshelf with books, fireplace, kitchen island, a table for eight, pendant lamps, open stairs, bed and bath.
+- Around it: a still lake, boulders, spruce forest, mist and snowy mountains.
+- Page colours: near-black ink (#11181a), cool paper grey (#e6e9e7) and white. The only warm colour comes from the lamps inside the house. Font: Albert Sans, light and large.
+
+REALISM (this matters most)
+- Physically based sky and sun, with a proper blue hour. Real sun angles for the time of day.
+- Bounced light indoors: calculate it once at load in a web worker on a grid of points through the house, for the sky, the lamps and several sun positions, then blend between them.
+- Soft shadows, contact shading in corners, a gentle glow on lamps, film-style colour and slight grain.
+- The lake mirrors the house and ripples where the pointer moves.
+- Draw all material textures in code: concrete with board marks and tie holes, oak, burnt timber, limestone.
+
+TECH
+- Plain HTML, CSS and JavaScript modules, no build step. Load Three.js from a CDN with an import map.
+- One fixed WebGL canvas behind the page, drawing a different camera view for each section.
+
+SCROLL STORY (one pinned section with one continuous camera move)
+1. Hero, blue hour: the lit house seen low across the lake. Headline: "We design houses that sit on the water".
+2. Plan: the camera rises until it looks straight down, and the house is sliced open from the roof to become its own floor plan, with cut walls in black and each room labelled with its size. "It starts as a plan".
+3. Living room, morning: the camera drops into the plan and the walls and roof build back up around it. "Morning comes in low".
+4. Kitchen, midday: one glass panel slides open to the terrace. "Eight at the table".
+5. Bedroom, late afternoon: up the open stairs to the bed, the bath and the lake. "The bath has the best view".
+6. Jetty, evening: out over the water, then turn back to the house. "Then the lamps come on".
+Show a small clock and a mini floor plan with a dot and viewing cone that follow the camera.
+
+OTHER SECTIONS
+- Try the house: full screen. Click a room on the floor plan to stand in it and drag to look around. Change the walls (concrete, burnt timber, limestone) and the floor (concrete, oak), with each new material sweeping through the house. A time slider moves the sun and turns on the lamps.
+- How we work: an architect's elevation draws itself line by line as you scroll through four stages. In the last stage the real 3D house wipes across the drawing, lined up exactly with it.
+- Contact: "Where's your water?", a short form over the house at night. Demo only, sends nothing.
+
+INTERACTION AND QUALITY
+- Give every section a different composition. Don't put text on the left and an object on the right every time.
+- The camera shifts slightly with the mouse.
+- Text must never sit on lamps, furniture or labels, and must stay readable at every time of day.
+- Aim for 60 fps. Only redraw shadows when something moves, use simpler shapes for small rocks and distant trees, and lower the resolution automatically on slow devices.
+- On phones, reframe every camera so the whole plan and the house fit, with the text clear of both.
+- Support keyboard use and reduced-motion settings.
+- Write short, plain, specific copy. No invented awards, testimonials or statistics.
+
+When it's built, take screenshots of every section and of the moves in between, on desktop and mobile. Fix anything that looks fake, too dark, overexposed, cropped or overlapping before you finish.`,
 };
