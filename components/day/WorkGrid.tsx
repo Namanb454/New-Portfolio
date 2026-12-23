@@ -6,7 +6,7 @@ import ProjectCover from "@/components/ProjectCover";
 import PeekOverlay from "@/components/teardown/PeekOverlay";
 import { PROJECTS, type Project } from "@/lib/projects";
 
-const ORDER = ["space", "daylong", "foolscap", "tarn", "growthyari", "roomi", "mapledrive", "lpbuilder", "dashboard", "tipriyo", "webpforge", "munimji", "docugen", "reamor"];
+const ORDER = ["space", "daylong", "foolscap", "tarn", "runout", "growthyari", "roomi", "mapledrive", "lpbuilder", "dashboard", "tipriyo", "webpforge", "munimji", "docugen", "reamor"];
 const ITEMS = ORDER.map((id) => PROJECTS.find((p) => p.id === id)).filter((p): p is Project => !!p);
 const ease = [0.16, 1, 0.3, 1] as const;
 

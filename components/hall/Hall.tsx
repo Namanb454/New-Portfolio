@@ -19,6 +19,7 @@ const LINES: Record<string, string> = {
   space: "Scroll through a repair mission in orbit. A small tug finds a satellite, refuels it and brings it down.",
   daylong: "Scrolling moves the sun over a house, from sunrise until the battery runs the lights.",
   foolscap: "A storm of paper turns into three neat stacks, and the AI catches a $540 mistake on the way.",
+  runout: "A needle drops, then you dive into the groove, where the damage is repaired and the crackle turns to music.",
   tarn: "Scroll and the roof comes off a lake house. Then you walk through it as the day turns to night.",
 };
 
