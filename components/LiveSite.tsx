@@ -64,7 +64,7 @@ export default function LiveSite({ name, src, scene }: { name: string; src: stri
     <div ref={run} data-live-site className="mt-10 h-[520vh] motion-reduce:h-auto">
       <div
         ref={box}
-        className="sticky top-20 h-[calc(100svh-104px)] overflow-hidden rounded-[20px] border border-[var(--line)] bg-black md:h-[min(calc(100svh-104px),720px)]"
+        className="sticky top-20 h-[calc(100svh-104px)] overflow-hidden rounded-[3px] border border-[var(--line)] bg-black md:h-[min(calc(100svh-104px),720px)]"
       >
         <iframe
           ref={site}

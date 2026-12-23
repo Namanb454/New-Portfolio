@@ -42,7 +42,7 @@ export default function PeekOverlay({ id }: { id: string }) {
           {spec.stages.map((s, k) => (
             <Fragment key={s.label}>
               <span
-                className={`grid h-10 w-10 shrink-0 place-items-center rounded-[11px] border bg-white transition-colors duration-300 ${
+                className={`grid h-10 w-10 shrink-0 place-items-center rounded-[3px] border bg-white transition-colors duration-300 ${
                   k === i ? "border-[#f2a900] text-[#141414] shadow-[0_0_0_3px_rgba(242,169,0,0.16)]" : "border-black/10 text-[#9a9a9a]"
                 }`}
               >

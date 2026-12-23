@@ -40,4 +40,84 @@ INTERACTION AND QUALITY
 - Write short, plain, specific copy. No invented testimonials or statistics.
 
 When it's built, take screenshots of every section on desktop and mobile. Fix anything that looks fake, blurry, overexposed, cropped or overlapping before you finish.`,
+  daylong: `Build a premium, realistic landing page for a fictional home solar company called "Daylong". It fits solar panels and a battery to houses. The big idea: scrolling moves the sun. The page is one day at one house, from sunrise to night.
+
+LOOK
+- It must look real: natural light, real materials, real proportions. No cartoon, flat or illustrated style.
+- No photos, stock images or video. Everything is real-time 3D made with Three.js and custom shaders.
+- The colour comes from the sky and the time of day. The interface is white text, near-black, a cool zinc grey and one sun yellow (#ffc62e) for buttons. Fonts: Funnel Display for headlines, Funnel Sans for text.
+
+TECH
+- Plain HTML, CSS and JavaScript modules, no build step. Load Three.js from a CDN with an import map.
+- One fixed WebGL canvas behind the page, drawing a different view for each section.
+
+3D WORLD
+- Sun: work out its real position from the hour, the month and a latitude of 40 degrees north. It rises in the east and sets in the west, and turns warmer near the horizon.
+- Sky: a physically based atmosphere with soft clouds, and stars at night. Use the same sky to light the scene and for reflections.
+- House: a long, simple gable house in dark timber with a grey standing-seam metal roof, large glass doors, a furnished room inside, a wooden deck and stepping stones. Build it to real dimensions in metres.
+- Solar panels: 20 on the south-facing roof, in two rows of ten, with visible cells, glass and rails.
+- Battery: a white wall unit with a light strip that shows its charge, beside a small inverter with a cable from the roof.
+- Garden: thin blades of grass in uneven tufts moving in the wind, trees built from real branches with thousands of small leaves that let light through, a layered wood in the distance and a planter on the deck. Vary the size, lean and colour of every plant so nothing looks copied. Avoid round, puffy trees and thick, bright green grass: they are what makes a scene look like a cartoon.
+- Materials: dark, slightly uneven timber boards, metal with faint streaks, and glass that reflects the actual garden and sky. Nothing perfectly clean or perfectly flat.
+- Accurate shadows, haze in the distance, and exposure that adapts from bright noon to night. Lamp light must stay inside the rooms and never leak through walls.
+- Camera: finish every frame like a real lens, with soft contact shadows in corners, a gentle glow around bright light, film-like highlights, slightly darker edges and a trace of grain.
+
+SCROLL STORY (one pinned section with smooth camera moves, and a sun-path arc with a clock and buttons to jump to each moment)
+1. Sunrise: a low view of the house with a bare roof. Headline across the full width: "Put your roof to work". Buttons: "Check my roof" and "Play with the sun".
+2. Morning: the camera rises and the panels land on the roof one by one. "On the roof in a day".
+3. Noon: one panel lifts off and comes apart into glass, cells, backing sheet and frame, each labelled. "Light in, power out".
+4. Afternoon: close-up of the battery filling up, with a live percentage. "Save the extra for later".
+5. Night: the sun sets, the stars come out and the windows glow. "The lights stay on".
+
+OTHER SECTIONS
+- Drag the sun: full screen. Drag across the sky, or use the time and month sliders and a clear or cloudy switch. The light and shadows change live, and so does the power output in kW, calculated from the sun's angle to the roof. Say in plain words what that much power could run.
+- Roof planner: a monthly bill slider adds or removes panels on the 3D roof and shows the panel count, yearly power, savings and payback time. Mark the prices as samples.
+- Steps: a clean four-row table from first visit to switch-on.
+- Contact: a short form over the house at night. Demo only, sends nothing.
+
+INTERACTION AND QUALITY
+- Give every section a different composition. Don't put text on the left and an object on the right every time.
+- The camera shifts slightly with the mouse.
+- Keep text readable over the scene at every time of day.
+- Aim for 60 fps. Only redraw shadows when something moves, prepare every scene before the first scroll so nothing stutters, and lower the resolution automatically on slow devices.
+- On phones, use separate camera angles with the house above and the text below, and keep the labels on screen.
+- Support keyboard use and reduced-motion settings.
+- Write short, plain, specific copy. No invented testimonials or statistics.
+
+When it's built, take screenshots of every section on desktop and mobile. Fix anything that looks fake, too dark, overexposed, cropped or overlapping before you finish.`,
+  foolscap: `Build a premium, realistic landing page for a fictional AI company called "Foolscap". It reads a business's invoices, contracts and receipts, checks them, files them and answers questions about them. The big idea: show the AI through real paper, not robots, brains or glowing particles.
+
+LOOK
+- It must look like a real studio shoot of real paper: soft light, true shadows, paper that bends and lets a little light through. No cartoon, flat or illustrated style.
+- No photos, stock images or video. Everything is real-time 3D made with Three.js and custom shaders.
+- A deep ink blue (#1c2c9c) studio, white paper and highlighter yellow (#ffe53b) as the only accent. Font: Schibsted Grotesk, heavy and tight. No purple gradients and no chat-bubble clichés.
+
+TECH
+- Plain HTML, CSS and JavaScript modules, no build step. Load Three.js from a CDN with an import map.
+- One fixed WebGL canvas behind the page, drawing a different scene for each section.
+- Draw every document in code on a canvas: invoice, contract, lease, receipts and so on, with believable sample details that agree with each other. Use these as the paper textures so the pages can be read up close.
+
+SCROLL STORY (one pinned section with smooth camera moves, and small buttons to jump to Read, Mark, Check and File)
+1. Hero: a storm of hundreds of loose pages in the air. Headline: "Hand over the whole pile". Buttons: "Get started" and "Ask it something".
+2. Read: one invoice flies out to the front and a band of light scans down it. "It reads every page".
+3. Mark: highlighter strokes draw themselves over the sender, the due date and the amount, each with a label. "It marks what matters".
+4. Check: a red pen circles a mistake. The order said $4,280 and the invoice says $4,820. "It catches what people miss", with "$540 too much" set large.
+5. File: the whole storm settles into three neat stacks labelled Invoices, Contracts and Receipts. "Then it files the lot".
+
+OTHER SECTIONS
+- Ask the pile: a question box and suggested questions about the sample documents. The right page comes out of the pile with the exact line highlighted, and the answer names its source. Run it in the browser with prepared answers, and say so plainly when it doesn't know.
+- Approvals: a payment page on a desk with a rubber stamp. Clicking anywhere on the page stamps it there, leaving real-looking ink. Also give buttons for "Approve it" and "Send it back".
+- Pricing: a slider for pages a month grows a pile of paper drawn to true scale, and compares its height with everyday things. Show the monthly price and the price per page, marked as samples. More pages must never cost less in total.
+- Contact: a short email form with a paper plane. Demo only, sends nothing.
+
+INTERACTION AND QUALITY
+- Give every scene its own composition: a full-width headline, a page filling the screen, text in a corner. Don't put text on the left and an object on the right every time.
+- The camera and the paper respond slightly to the mouse.
+- Text must never sit on top of busy paper without a clear background behind it.
+- Aim for 60 fps, and lower the resolution automatically on slow devices.
+- On phones, reframe every scene so the paper and the text both fit.
+- Support keyboard use and reduced-motion settings.
+- Write short, plain, specific copy. No invented testimonials, customer logos or statistics.
+
+When it's built, take screenshots of every section on desktop and mobile. Fix anything that looks fake, blurry, cropped or overlapping before you finish.`,
 };

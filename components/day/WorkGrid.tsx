@@ -6,7 +6,7 @@ import ProjectCover from "@/components/ProjectCover";
 import PeekOverlay from "@/components/teardown/PeekOverlay";
 import { PROJECTS, type Project } from "@/lib/projects";
 
-const ORDER = ["space", "growthyari", "roomi", "mapledrive", "lpbuilder", "dashboard", "tipriyo", "webpforge", "munimji", "docugen", "reamor"];
+const ORDER = ["space", "daylong", "foolscap", "growthyari", "roomi", "mapledrive", "lpbuilder", "dashboard", "tipriyo", "webpforge", "munimji", "docugen", "reamor"];
 const ITEMS = ORDER.map((id) => PROJECTS.find((p) => p.id === id)).filter((p): p is Project => !!p);
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -25,7 +25,7 @@ function WorkCard({ p, i }: { p: Project; i: number }) {
       className="mb-4 break-inside-avoid"
     >
       <Link href={`/projects?p=${p.id}`} aria-label={`${p.name}: ${p.desc}`} className="card group block">
-        <div className="relative overflow-hidden rounded-[15px] bg-[#f2f1ec]">
+        <div className="relative overflow-hidden rounded-[3px] bg-[#f2f1ec]">
           {p.img ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -66,7 +66,7 @@ export default function WorkGrid() {
           <WorkCard key={p.id} p={p} i={i} />
         ))}
         <div className="mb-4 break-inside-avoid">
-          <div className="grid aspect-[4/3] place-items-center rounded-[20px] border border-[var(--line)] bg-[var(--tile)] p-8 text-center">
+          <div className="grid aspect-[4/3] place-items-center rounded-[3px] border border-[var(--line)] bg-[var(--tile)] p-8 text-center">
             <p className="m-0 font-serif text-[30px] leading-[1.15] text-[var(--subtle)]">
               More projects
               <br />

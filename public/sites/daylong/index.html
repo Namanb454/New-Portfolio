@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daylong home solar</title>
+<meta name="claude:search" content="Landing page for Daylong, a fictional home solar company. Scrolling moves the sun over a realistic 3D house from sunrise to night while panels land on the roof, one panel comes apart and a battery fills. Visitors can drag the sun through any hour and month, and size a system from their power bill.">
+<meta name="description" content="Daylong fits solar panels and a battery to your home, so you can use the sun all day and what’s left over all night.">
+<meta name="theme-color" content="#10161c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<a class="skip" href="#sun">Skip the intro</a>
+<header class="nav" id="nav">
+  <a class="logo" href="#top">Daylong</a>
+  <nav aria-label="Main"><a href="#sun">Try the sun</a><a href="#size">Your roof</a><a href="#steps">How it goes</a></nav>
+  <a class="btn small" href="#start">Check my roof</a>
+</header>
+<main>
+<section class="flight" id="top" aria-label="One day of solar">
+  <div class="stage" id="stage">
+    <div class="cap hero" data-in="-1" data-out=".3">
+      <h1>Put your roof to work</h1>
+      <div class="low"><p>Daylong fits solar panels and a battery to your home. You use the sun all day, and what’s left over all night.</p>
+      <div class="row"><a class="btn" href="#start">Check my roof</a><a class="btn line" href="#sun">Play with the sun</a></div></div>
+    </div>
+    <div class="cap c1" data-in=".95" data-out="1.45"><h2>On the roof in a day</h2><p>Most homes need around 20 panels. They clip onto rails, so your roof stays sealed.</p></div>
+    <div class="cap c2" data-in="1.95" data-out="2.45"><h2>Light in, power out</h2><p>Sunlight knocks electrons loose inside each cell. That’s the current your kettle runs on.</p></div>
+    <div class="cap c3" data-in="2.9" data-out="3.35"><h2>Save the extra for later</h2><p>By mid-afternoon the roof is making more than the house needs. The rest goes in here.</p><div class="gauge"><b id="pct">62%</b><span>charged</span></div></div>
+    <div class="cap c4" data-in="4.3" data-out="99"><h2>The lights stay on</h2><p>After sunset, the house runs on what the battery saved.</p></div>
+    <div class="tags" id="tags" aria-hidden="true"><span>Toughened glass</span><span>Solar cells</span><span>Backing sheet</span><span>Aluminium frame</span></div>
+    <div class="day" id="day">
+      <svg viewBox="0 0 400 64" aria-hidden="true"><path d="M10 58Q200-46 390 58"/><path id="done" d="M10 58Q200-46 390 58" pathLength="1"/><circle id="dot" r="7"/></svg>
+      <output id="clock">6:27 am</output>
+      <nav aria-label="Jump to a time of day"><button type="button" data-t="0">Sunrise</button><button type="button" data-t="1.15">Panels</button><button type="button" data-t="2.15">Power</button><button type="button" data-t="3.1">Battery</button><button type="button" data-t="4.6">Night</button></nav>
+    </div>
+  </div>
+</section>
+
+<section class="sun" id="sun">
+  <h2>Drag the sun</h2>
+  <div class="now"><output id="kw">0.0 kW</output><p id="what"></p></div>
+  <div class="ctl">
+    <label><span>Time</span><b id="hourT"></b><input id="hour" type="range" min="4.5" max="21" step=".05" value="15"></label>
+    <label><span>Month</span><b id="monthT"></b><input id="month" type="range" min="0" max="11" step="1" value="5"></label>
+    <div class="sky" role="group" aria-label="Weather"><button type="button" data-c=".25" aria-pressed="true">Clear</button><button type="button" data-c="1" aria-pressed="false">Cloudy</button></div>
+  </div>
+</section>
+
+<section class="size" id="size">
+  <div class="frame" id="roofview"></div>
+  <div class="sum">
+    <h2>What would yours need?</h2>
+    <label for="bill">Your monthly power bill</label>
+    <output id="billT" for="bill"></output>
+    <input id="bill" type="range" min="40" max="200" step="5" value="160">
+    <dl><div><dt>Panels</dt><dd id="np"></dd></div><div><dt>Power they make in a year</dt><dd id="kwh"></dd></div><div><dt>Off your bills each year</dt><dd id="save"></dd></div><div><dt>Pays for itself in</dt><dd id="pay"></dd></div></dl>
+    <p class="fine">Sample prices for a sunny south-facing roof, without a battery. Yours will differ.</p>
+  </div>
+</section>
+
+<section class="steps" id="steps">
+  <h2>From yes to switched on</h2>
+  <ol>
+    <li><b>Week 1</b><h3>We visit</h3><p>Someone measures the roof, checks your fuse box and gives you a fixed price.</p></li>
+    <li><b>Weeks 2 to 5</b><h3>We do the paperwork</h3><p>Permits, the grid connection and the final design. You sign once.</p></li>
+    <li><b>Week 6</b><h3>We fit it</h3><p>One day on the roof and one day indoors. The power is off for about an hour.</p></li>
+    <li><b>The day after</b><h3>You switch it on</h3><p>We stay until it’s running and show you how to read it.</p></li>
+  </ol>
+</section>
+
+<section class="start" id="start">
+  <div class="col">
+    <h2>Is your roof any good?</h2>
+    <p>Most are. Send us the address and we’ll tell you honestly.</p>
+    <form id="form" novalidate><div><label for="addr">Home address</label><input id="addr" autocomplete="street-address"></div><div><label for="mail">Email</label><input id="mail" type="email" autocomplete="email"></div><button class="btn">Check my roof</button></form>
+    <p id="msg" role="status"></p>
+  </div>
+  <footer><b>Daylong</b><p>Concept project for a fictional company.</p></footer>
+</section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -51,6 +51,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       first.current = false;
       return;
     }
+    if (window.location.hash.length > 1) return; // the page lands on its own section
     lenis?.scrollTo(0, { immediate: true });
   }, [pathname]);
 

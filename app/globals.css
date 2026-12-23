@@ -2,44 +2,26 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ---- Day (Works) is the default; .night scopes the Story page ---- */
+/* Cast concrete, ink and steel. The work brings the colour. */
 :root {
-  --bg: #ffffff;
-  --plain: #ffffff;
-  --fg: #141414;
-  --muted: #5d5d5d;
-  --subtle: #868686;
-  --mist: #8a8a8a;
-  --line: rgba(20, 20, 20, 0.1);
-  --line-strong: rgba(20, 20, 20, 0.28);
-  --grid: rgba(20, 20, 20, 0.045);
-  --tile: #ffffff;
-  --tile2: #f2f1ec;
-  --amber: #f2a900;
-  --ember: #e8710a;
-
-  --px0: #efeee9;
-  --px1: #e3e1da;
-  --px2: #cfccc2;
-  --px3: #a8a49a;
-  --px4: #e8710a;
-}
-
-.night {
-  --bg: #000000;
-  --plain: #000000;
-  --fg: #ffffff;
-  --muted: #ffffff;
-  --subtle: #b9bec9;
-  --mist: #8a9bbb;
-  --line: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(255, 255, 255, 0.3);
-  --grid: rgba(255, 255, 255, 0.045);
-  --tile: rgba(255, 255, 255, 0.04);
-  --tile2: rgba(255, 255, 255, 0.08);
-  --amber: #ffcf7a;
-  --ember: #f39a4a;
-  color: var(--fg);
+  --bg: #dcdcda;
+  --plain: #dcdcda;
+  --fg: #161719;
+  --muted: #45474a;
+  --subtle: #56585b;
+  --mist: #6d6f72;
+  --line: rgba(22, 23, 25, 0.16);
+  --line-strong: rgba(22, 23, 25, 0.42);
+  --grid: transparent;
+  --tile: #e8e8e6;
+  --tile2: #cfcfcc;
+  --amber: #161719;
+  --ember: #161719;
+  --px0: #d2d2cf;
+  --px1: #c3c3c0;
+  --px2: #a9a9a6;
+  --px3: #7d7e7d;
+  --px4: #161719;
 }
 
 @theme inline {
@@ -53,10 +35,10 @@
   --color-tile2: var(--tile2);
   --color-amber: var(--amber);
   --color-ember: var(--ember);
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
-  --font-hand: var(--font-caveat), cursive;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-serif: var(--font-archivo), system-ui, sans-serif;
+  --font-hand: var(--font-archivo), sans-serif;
+  --font-mono: var(--font-archivo), sans-serif;
 }
 
 @layer base {
@@ -66,8 +48,9 @@ html {
 
 body {
   margin: 0;
+  background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-archivo), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -82,8 +65,8 @@ a {
 }
 
 ::selection {
-  background: #ffd84a;
-  color: #141414;
+  background: #161719;
+  color: #fff;
 }
 
 button {
@@ -123,7 +106,6 @@ html.lenis, html.lenis body { height: auto; }
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 12px 12px;
 }
-body { background-color: #ffffff; }
 /* plain surfaces with no grid: white by day, black by night */
 .plain { background-color: var(--plain); }
 /* heading bands keep the graph-paper lines */
@@ -329,7 +311,7 @@ body { background-color: #ffffff; }
 }
 
 /* intro blur-in (runs on mount) */
-.bi { opacity: 0; animation: blurIn 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) forwards; }
+.bi { opacity: 1; }
 .d1 { animation-delay: 0.05s; }
 .d2 { animation-delay: 0.18s; }
 .d3 { animation-delay: 0.3s; }
@@ -447,3 +429,56 @@ body { background-color: #ffffff; }
 /* packet travelling between stages in the card workflow preview */
 @keyframes peekDot { from { left: -2px; } to { left: calc(100% - 3px); } }
 .peek-dot { animation: peekDot 0.9s linear infinite; }
+
+/* ---- The gallery ---- */
+.display { font-stretch: 112%; font-weight: 580; line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance; }
+.font-serif { font-stretch: 112%; font-weight: 580 !important; letter-spacing: -0.035em !important; }
+
+.btn, .gloss {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px;
+  border: 1px solid var(--fg); border-radius: 3px; background: var(--fg); color: #fff; box-shadow: none;
+  font-size: 16px; font-weight: 520; transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.btn:hover, .gloss:hover { background: #3a3c40; border-color: #3a3c40; filter: none; transform: none; }
+.btn-line { background: transparent; color: inherit; border-color: currentColor; }
+.btn-line:hover { background: var(--fg); border-color: var(--fg); color: #fff; }
+.btn-light { background: #fff; border-color: #fff; color: #161719; }
+.btn-light:hover { background: #d8d8d6; border-color: #d8d8d6; }
+.btn-small { min-height: 42px; padding: 0 17px; font-size: 15px; }
+.text-white .btn-line:hover { background: #fff; border-color: #fff; color: #161719; }
+.link { background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.72em) / 0 1px no-repeat; transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.link:hover, .link[aria-current="page"] { background-size: 100% 1px; }
+
+.site-nav {
+  position: absolute; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between;
+  padding: 18px clamp(20px, 4vw, 56px); transition: color 0.5s;
+}
+.site-nav.is-home { position: fixed; }
+.wordmark { font-stretch: 112%; font-weight: 620; font-size: 18px; letter-spacing: -0.02em; white-space: nowrap; }
+[data-tone="dark"] .site-nav { color: #fff; }
+[data-tone="dark"] .site-nav .btn { background: #fff; border-color: #fff; color: #161719; }
+.site-foot { position: relative; z-index: 2; background: #161719; color: #fff; }
+
+.hall-canvas { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s ease; }
+[data-hall="ready"] .hall-canvas { opacity: 1; }
+[data-hall] { background: var(--bg); }
+[data-hall="ready"] { background: none; }
+[data-hall] > section { z-index: 1; }
+.hall-flat, .hall-foot { display: none; }
+[data-hall="flat"] .hall-canvas { display: none; }
+[data-hall="flat"] > section.text-white { background: #161719; }
+[data-hall="flat"] .hall-flat { display: block; }
+@media (max-width: 767px) {
+  .site-nav .btn { display: none; }
+  .site-nav nav { gap: 18px; }
+  [data-tone="open"] .hall-foot { opacity: 0; }
+  /* on a phone the words sit on the floor of the room, so quieten it */
+  .hall-foot { display: block; position: fixed; inset: 45% 0 0; pointer-events: none; background: linear-gradient(0deg, rgba(206, 206, 203, 0.94) 42%, rgba(206, 206, 203, 0)); transition: opacity 0.5s; }
+  [data-tone="dark"] .hall-foot { background: linear-gradient(0deg, rgba(14, 14, 15, 0.92) 42%, rgba(14, 14, 15, 0)); }
+}
+.shot { overflow: hidden; background: #161719; }
+.shot img { transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.shot:hover img { transform: scale(1.025); }
+
+/* pages are readable the moment they open */
+.rv { animation: none !important; opacity: 1 !important; filter: none !important; transform: none !important; }

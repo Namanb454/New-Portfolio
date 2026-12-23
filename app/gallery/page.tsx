@@ -63,7 +63,7 @@ export default function GalleryPage() {
   const cur = open >= 0 && open < shown.length ? shown[open] : null;
 
   return (
-    <div className="mx-auto w-full max-w-[1100px] px-5 md:px-8">
+    <div className="w-full pb-28">
       <section className="pt-28">
         <h1 className="bi d2 m-0 font-serif text-[clamp(48px,7vw,96px)] font-normal leading-[0.95] tracking-[-0.015em]">
           Design gallery
@@ -88,7 +88,7 @@ export default function GalleryPage() {
                   setOpen(-1);
                 }}
                 aria-pressed={on}
-                className="chip inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm"
+                className="chip inline-flex min-h-11 items-center gap-2 rounded-[3px] border px-4 text-sm"
                 style={{
                   borderColor: on ? "var(--fg)" : "var(--line)",
                   background: on ? "var(--tile)" : "transparent",
@@ -114,7 +114,7 @@ export default function GalleryPage() {
               className="gi rv mb-4 block w-full border-0 bg-transparent p-0 text-left"
               style={{ breakInside: "avoid" }}
             >
-              <span className="relative block overflow-hidden rounded-[18px] border border-[var(--line)] bg-[var(--tile)]">
+              <span className="relative block overflow-hidden rounded-[3px] border border-[var(--line)] bg-[var(--tile)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   className="gimg block w-full"
@@ -123,7 +123,7 @@ export default function GalleryPage() {
                   loading="lazy"
                 />
                 <span
-                  className="cap absolute inset-x-2.5 bottom-2.5 flex items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-[#F5F5F5] backdrop-blur-[10px]"
+                  className="cap absolute inset-x-2.5 bottom-2.5 flex items-center justify-between gap-2.5 rounded-[3px] px-3 py-2.5 text-[#F5F5F5] backdrop-blur-[10px]"
                   style={{ background: "rgba(10,10,10,0.62)" }}
                 >
                   <span className="text-sm font-medium">{g.title}</span>
@@ -135,7 +135,7 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      <section className="rv mt-24 flex flex-wrap items-center justify-between gap-5 rounded-[22px] border border-[var(--line)] px-[clamp(20px,3vw,32px)] py-8">
+      <section className="rv mt-24 flex flex-wrap items-center justify-between gap-5 rounded-[3px] border border-[var(--line)] px-[clamp(20px,3vw,32px)] py-8">
         <div>
           <div className="text-base font-medium">
             Need a product designed and built?
@@ -146,7 +146,7 @@ export default function GalleryPage() {
         </div>
         <a
           href="/book-a-call"
-          className="ibp inline-flex min-h-11 items-center rounded-full bg-[var(--fg)] px-5 text-sm font-medium text-[var(--bg)]"
+          className="ibp inline-flex min-h-11 items-center rounded-[3px] bg-[var(--fg)] px-5 text-sm font-medium text-white"
         >
           Book a call
         </a>
@@ -163,7 +163,7 @@ export default function GalleryPage() {
           onClick={close}
         >
           <div
-            className="lb-card relative overflow-hidden rounded-[18px]"
+            className="lb-card relative overflow-hidden rounded-[3px]"
             style={{ maxWidth: "min(100%, 960px)", maxHeight: "72vh" }}
             onClick={(e) => e.stopPropagation()}
           >

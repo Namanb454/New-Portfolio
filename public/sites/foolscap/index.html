@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Foolscap paperwork AI</title>
+<meta name="claude:search" content="Landing page for Foolscap, a fictional AI company that reads, checks and files business paperwork. Scrolling turns a real-time 3D storm of paper into filed stacks, with an invoice highlighted and an overcharge circled on the way. Visitors can ask questions of sample documents, stamp a payment and measure their own paper pile.">
+<meta name="description" content="Foolscap is an AI that reads your invoices, contracts and receipts, checks them, files them, and answers questions about them.">
+<meta name="theme-color" content="#1c2c9c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<a class="skip" href="#ask">Skip the intro</a>
+<header class="nav" id="nav">
+  <a class="logo" href="#top">Foolscap</a>
+  <nav aria-label="Main"><a href="#ask">Ask it</a><a href="#approve">Approvals</a><a href="#pricing">Pricing</a></nav>
+  <a class="btn small" href="#start">Get started</a>
+</header>
+<main>
+<section class="flight" id="top" aria-label="How Foolscap works">
+  <div class="stage" id="v-story">
+    <div class="cap hero" data-in="-1" data-out=".34">
+      <h1>Hand over<br>the whole pile</h1>
+      <p>Foolscap is an AI that reads your invoices, contracts and receipts. It checks them, files them, and answers your questions about them.</p>
+      <div class="row"><a class="btn" href="#start">Get started</a><a class="btn line" href="#ask">Ask it something</a></div>
+    </div>
+    <div class="cap read" data-in=".98" data-out="1.55"><h2>It reads every page</h2><p>Scans, photos, faxes, handwriting. If you can make it out, so can Foolscap.</p></div>
+    <div class="cap mark" data-in="2.05" data-out="2.68"><h2>It marks what matters</h2><p>Who sent it, how much, and when it’s due. You can always see the exact line each answer came from.</p></div>
+    <div class="cap catch" data-in="3.12" data-out="3.72"><h2>It catches what people miss</h2><p>The order said $4,280. The invoice says $4,820. Foolscap circles it before anyone pays it.</p><strong>$540 too much</strong></div>
+    <div class="cap file" data-in="4.5" data-out="99"><h2>Then it files the lot</h2><p>Every page ends up in the right place, named properly and easy to find again.</p></div>
+    <div class="tags" id="calls" aria-hidden="true"><span>Who sent it</span><span>When it’s due</span><span>How much</span></div>
+    <div class="tags" id="files" aria-hidden="true"><span>Invoices</span><span>Contracts</span><span>Receipts</span></div>
+    <nav class="steps" id="steps" aria-label="How it works"><button type="button" data-t="1.4">Read</button><button type="button" data-t="2.6">Mark</button><button type="button" data-t="3.6">Check</button><button type="button" data-t="5">File</button></nav>
+  </div>
+</section>
+
+<section class="view ask" id="ask">
+  <div class="col">
+    <h2>Ask the pile</h2>
+    <p class="lead">Four sample documents are in there. Pick a question or type your own.</p>
+    <form id="askform"><label class="vh" for="q">Your question</label><input id="q" autocomplete="off" placeholder="When does our lease end?"><button class="btn">Ask</button></form>
+    <div class="chips" id="chips"></div>
+    <div class="answer" aria-live="polite"><p id="ans"></p><span id="src"></span></div>
+  </div>
+</section>
+
+<section class="view approve" id="approve">
+  <div class="col">
+    <h2>Nothing gets paid until you say so</h2>
+    <p class="lead">Foolscap prepares the payment. A person signs it off. Go on, stamp the page anywhere you like.</p>
+    <div class="row"><button class="btn" id="ok" type="button">Approve it</button><button class="btn line" id="no" type="button">Send it back</button></div>
+    <p id="stamped" role="status"></p>
+  </div>
+</section>
+
+<section class="view pricing" id="pricing">
+  <div class="col">
+    <h2>How tall is your pile?</h2>
+    <dl><div><dt>Monthly price</dt><dd id="price"></dd></div><div><dt>Average price per page</dt><dd id="per"></dd></div></dl>
+    <div class="dial">
+      <div><output id="pages" for="n"></output><p id="tall" class="lead"></p></div>
+      <label class="vh" for="n">Pages a month</label><input id="n" type="range" min="0" max="1000" value="560">
+      <p class="fine">Drag to change it. Sample prices. The pile is drawn to scale.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view start" id="start">
+  <div class="col">
+    <h2>Send us your worst folder</h2>
+    <p class="lead">We’ll run it through Foolscap and show you what it finds.</p>
+    <form id="form" novalidate><div><label for="mail">Work email</label><input id="mail" type="email" autocomplete="email" required></div><button class="btn">Get started</button></form>
+    <p id="msg" role="status"></p>
+  </div>
+  <footer><b>Foolscap</b><p>Concept project for a fictional company.</p></footer>
+</section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

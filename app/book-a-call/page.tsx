@@ -18,11 +18,11 @@ const OPTIONS = [
 const FAQS = [
   {
     q: "What can you help with?",
-    a: "SaaS products, web applications, mobile apps, AI agents and chatbots — from first idea to production. I also do one-off technical consultations if you need a second opinion on architecture or stack.",
+    a: "SaaS products, web applications, mobile apps, AI agents and chatbots from first idea to production. I also do one-off technical consultations if you need a second opinion on architecture or stack.",
   },
   {
     q: "What does your usual stack look like?",
-    a: "TypeScript, React and Next.js on the frontend; NestJS, Node.js or FastAPI on the backend; PostgreSQL, MongoDB or Supabase for data — plus OpenAI and Claude integrations when the product needs AI.",
+    a: "TypeScript, React and Next.js on the frontend; NestJS, Node.js or FastAPI on the backend; PostgreSQL, MongoDB or Supabase for data, plus OpenAI and Claude integrations when the product needs AI.",
   },
   {
     q: "Do you also design, or only develop?",
@@ -35,7 +35,7 @@ const FAQS = [
 ];
 
 const inputCls =
-  "h-12 rounded-xl border border-[var(--line)] bg-[var(--bg)] px-3.5 text-[15px] text-[var(--fg)] focus:border-[var(--fg)] focus:outline-none focus:shadow-[0_0_0_3px_var(--tile2)]";
+  "h-12 rounded-[3px] border border-[var(--line)] bg-[var(--bg)] px-3.5 text-[15px] text-[var(--fg)] focus:border-[var(--fg)] focus:outline-none focus:shadow-[0_0_0_3px_var(--tile2)]";
 
 export default function BookACallPage() {
   const [form, setForm] = useState({ name: "", email: "", req: "", msg: "" });
@@ -124,12 +124,12 @@ export default function BookACallPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1100px] px-5 md:px-8 pt-28">
+    <div className="w-full pb-28 pt-28 md:pt-36">
       <div className="flex flex-wrap items-start gap-14">
         {/* LEFT */}
         <section aria-labelledby="bk-h" className="min-w-0 flex-[1_1_300px]">
           <h1 id="bk-h" className="bi d2 m-0 font-serif text-[clamp(48px,7vw,96px)] font-normal leading-[0.95] tracking-[-0.015em]">
-            Let&apos;s talk.
+            Let&apos;s talk
           </h1>
           <p className="bi d3 mt-3 text-[17px] leading-[1.6] text-[var(--muted)]">
             Tell me about your project and I&apos;ll get back to you shortly.
@@ -139,7 +139,7 @@ export default function BookACallPage() {
             {[
               ["01", "Share the details", "What you're building, and where you need help.", false],
               ["02", "I review and reply", "I read every request personally and answer by email.", false],
-              ["03", "We hop on a call", "Scope, timeline and next steps — no strings attached.", true],
+              ["03", "We hop on a call", "Scope, timeline and next steps, no strings attached.", true],
             ].map(([n, t, d, hi]) => (
               <li key={n as string} className="flex gap-3.5">
                 <span
@@ -195,7 +195,7 @@ export default function BookACallPage() {
         {/* FORM CARD */}
         <section
           aria-label="Booking form"
-          className="bi d3 min-w-0 flex-[1.35_1_420px] rounded-[24px] border border-[var(--line)] bg-[var(--tile)] p-[clamp(20px,3.4vw,32px)]"
+          className="bi d3 min-w-0 flex-[1.35_1_420px] rounded-[3px] border border-[var(--line)] bg-[var(--tile)] p-[clamp(20px,3.4vw,32px)]"
         >
           {!sent ? (
             <form
@@ -205,7 +205,7 @@ export default function BookACallPage() {
               className={`flex flex-col gap-[22px] ${shake % 2 === 1 ? "shake" : ""}`}
             >
               <div className="flex flex-col gap-2">
-                <label htmlFor="bk-name" className="text-[13px] font-medium">Name</label>
+                <label htmlFor="bk-name" className="text-[15px] font-medium">Name</label>
                 <input
                   id="bk-name"
                   type="text"
@@ -219,12 +219,12 @@ export default function BookACallPage() {
                   className={inputCls}
                 />
                 {err.name && (
-                  <span role="alert" className="text-[13px]">↳ Please add your name.</span>
+                  <span role="alert" className="text-[13px]">Please add your name.</span>
                 )}
               </div>
 
               <div className="flex flex-col gap-2">
-                <label htmlFor="bk-email" className="text-[13px] font-medium">Email</label>
+                <label htmlFor="bk-email" className="text-[15px] font-medium">Email</label>
                 <input
                   id="bk-email"
                   type="email"
@@ -238,12 +238,12 @@ export default function BookACallPage() {
                   className={inputCls}
                 />
                 {err.email && (
-                  <span role="alert" className="text-[13px]">↳ That email doesn&apos;t look right.</span>
+                  <span role="alert" className="text-[13px]">That email doesn&apos;t look right.</span>
                 )}
               </div>
 
               <fieldset className="m-0 flex flex-col gap-2.5 border-0 p-0">
-                <legend className="mb-2.5 p-0 text-[13px] font-medium">What do you need?</legend>
+                <legend className="mb-2.5 p-0 text-[15px] font-medium">What do you need?</legend>
                 <div className="flex flex-wrap gap-2">
                   {OPTIONS.map((o) => {
                     const on = form.req === o;
@@ -256,7 +256,7 @@ export default function BookACallPage() {
                           setErr({ ...err, req: false });
                         }}
                         aria-pressed={on}
-                        className="chip min-h-10 rounded-full border px-3.5 text-sm"
+                        className="chip min-h-11 rounded-[3px] border px-3.5 text-sm"
                         style={{
                           borderColor: on ? "var(--fg)" : "var(--line)",
                           background: on ? "var(--fg)" : "var(--bg)",
@@ -269,13 +269,13 @@ export default function BookACallPage() {
                   })}
                 </div>
                 {err.req && (
-                  <span role="alert" className="text-[13px]">↳ Pick the closest option.</span>
+                  <span role="alert" className="text-[13px]">Pick the closest option.</span>
                 )}
               </fieldset>
 
               <div className="flex flex-col gap-2">
                 <div className="flex items-baseline justify-between">
-                  <label htmlFor="bk-msg" className="text-[13px] font-medium">
+                  <label htmlFor="bk-msg" className="text-[15px] font-medium">
                     Why do you want to book?
                   </label>
                   <span className="font-mono text-[11px] text-[var(--subtle)]">
@@ -296,7 +296,7 @@ export default function BookACallPage() {
                 />
                 {err.msg && (
                   <span role="alert" className="text-[13px]">
-                    ↳ A sentence or two (10+ characters) helps me prepare.
+                    A sentence or two (10+ characters) helps me prepare.
                   </span>
                 )}
               </div>
@@ -304,7 +304,7 @@ export default function BookACallPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="send inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full border-0 bg-[var(--fg)] text-[15px] font-medium text-[var(--bg)] disabled:opacity-80"
+                className="send inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-[3px] border-0 bg-[var(--fg)] text-[15px] font-medium text-white disabled:opacity-80"
               >
                 {loading ? "Sending…" : "Send request"}
                 {!loading && (
@@ -320,7 +320,7 @@ export default function BookACallPage() {
               role="status"
               className="flex min-h-[480px] flex-col items-center justify-center gap-4 px-2 py-6 text-center"
             >
-              <span className="ok-ring grid h-16 w-16 place-items-center rounded-full bg-[var(--fg)] text-[var(--bg)]">
+              <span className="ok-ring grid h-16 w-16 place-items-center rounded-[3px] bg-[var(--fg)] text-white">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path className="ok-tick" d="M5 12.5l4.5 4.5L19 7.5" /></svg>
               </span>
               <div className="ok-in">
@@ -338,14 +338,14 @@ export default function BookACallPage() {
               <div className="ok-in mt-2 flex flex-wrap justify-center gap-2.5">
                 <Link
                   href="/projects"
-                  className="ibp inline-flex min-h-11 items-center rounded-full bg-[var(--fg)] px-[18px] text-sm font-medium text-[var(--bg)]"
+                  className="ibp inline-flex min-h-11 items-center rounded-[3px] bg-[var(--fg)] px-[18px] text-sm font-medium text-white"
                 >
                   Browse my projects
                 </Link>
                 <button
                   type="button"
                   onClick={reset}
-                  className="ib min-h-11 rounded-full border border-[var(--line)] bg-[var(--bg)] px-[18px] text-sm"
+                  className="ib min-h-11 rounded-[3px] border border-[var(--line)] bg-[var(--bg)] px-[18px] text-sm"
                 >
                   Send another
                 </button>
