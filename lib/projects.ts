@@ -20,6 +20,9 @@ export type Project = {
   status: string;
   year?: string;
   overview: string;
+  /* a website hosted under public/sites, played live on the project page;
+     scene is the section that plays as the visitor scrolls */
+  site?: { src: string; scene: string };
 };
 
 export const STACK: Record<string, [string, string]> = {
@@ -38,6 +41,27 @@ export const STACK: Record<string, [string, string]> = {
 };
 
 export const PROJECTS: Project[] = [
+  {
+    id: "space",
+    name: "Space",
+    kind: "WEBSITE",
+    type: "Website · Real-time 3D",
+    desc: "Landing page where you scroll through a space mission",
+    img: "/images/space.jpg",
+    groups: ["code", "design"],
+    v: "type",
+    bg: "#000000",
+    fgc: "#F5F5F5",
+    gridc: "#1C1C1C",
+    stack: [],
+    href: "/sites/space/index.html",
+    year: "2026",
+    role: "Concept, design & build",
+    status: "Concept",
+    site: { src: "/sites/space/index.html", scene: ".flight" },
+    overview:
+      "Space is a landing page for a fictional company that refuels satellites. As you scroll, a small tug finds a satellite, docks, refuels it, moves it to a higher orbit and finally brings it down. There are no photos or videos: the Earth, both spacecraft and the re-entry are 3D, drawn live in the browser with Three.js and custom shaders. I made it with Claude Code, and the full prompt is below.",
+  },
   {
     id: "growthyari",
     name: "GrowthYari",
