@@ -21,10 +21,10 @@ export default function CopyEmail() {
         type="button"
         onClick={copy}
         aria-label={`Copy email address ${EMAIL}`}
-        className="inline-flex h-11 items-center gap-3 rounded-[10px] border border-[var(--line)] bg-[var(--tile)] px-4 text-[15px] transition-colors hover:border-[var(--line-strong)]"
+        className="inline-flex h-11 items-center gap-3 rounded-[3px] border border-white/30 bg-transparent px-4 text-[17px] text-white transition-colors hover:border-white"
       >
         {EMAIL}
-        <span aria-hidden="true" className="text-[var(--subtle)]">
+        <span aria-hidden="true" className="text-white/70">
           {copied ? (
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
           ) : (
@@ -32,9 +32,6 @@ export default function CopyEmail() {
           )}
         </span>
       </button>
-      <a href={`mailto:${EMAIL}`} className="ul text-[14px] text-[var(--subtle)] hover:text-[var(--fg)]">
-        or write to me
-      </a>
       <span className="sr-only" aria-live="polite">
         {copied ? "Email address copied" : ""}
       </span>

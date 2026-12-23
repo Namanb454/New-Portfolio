@@ -51,7 +51,7 @@ export default function ProjectArt({
     return (
       <div className="art absolute inset-0" aria-hidden>
         <div
-          className="absolute left-1/2 top-1/2 rounded-[14px] border-[1.5px] border-[#BDBDBD]"
+          className="absolute left-1/2 top-1/2 rounded-[3px] border-[1.5px] border-[#BDBDBD]"
           style={{
             width: "50%",
             aspectRatio: "1.586",
@@ -59,7 +59,7 @@ export default function ProjectArt({
           }}
         />
         <div
-          className="absolute left-1/2 top-1/2 flex flex-col justify-between rounded-[14px]"
+          className="absolute left-1/2 top-1/2 flex flex-col justify-between rounded-[3px]"
           style={{
             width: "50%",
             aspectRatio: "1.586",

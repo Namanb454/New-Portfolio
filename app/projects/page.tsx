@@ -59,8 +59,8 @@ function Projects() {
       } catch {}
     };
     return (
-      <div className="mx-auto w-full max-w-[1100px] px-5 md:px-8">
-        <article className="pt-[72px]">
+      <div className="w-full pb-28">
+        <article className="pt-28">
           <button
             type="button"
             onClick={() => {
@@ -134,7 +134,7 @@ function Projects() {
             )}
             <Link
               href="/book-a-call"
-              className={`va inline-flex items-center gap-1.5 text-[var(--muted)] ${PROMPTS[selected.id] ? "sm:pl-3.5" : "pl-3.5"}`}
+              className={`va inline-flex items-center gap-1.5 text-[var(--muted)] ${PROMPTS[selected.id] ? "sm:pl-3.5" : selected.href ? "pl-3.5" : ""}`}
             >
               <span className="ul">Build something similar</span>
               <svg
@@ -159,7 +159,7 @@ function Projects() {
         ) : (
           <div className="bi d4 mt-10">
             <div
-              className="relative overflow-hidden rounded-[20px] border border-[var(--line)]"
+              className="relative overflow-hidden rounded-[3px] border border-[var(--line)]"
               style={{ aspectRatio: "16 / 9", background: selected.bg }}
             >
               <ProjectCover p={selected} />
@@ -208,7 +208,7 @@ function Projects() {
                   <li
                     key={s}
                     title={s}
-                    className="tile rv flex flex-col justify-between rounded-[18px] bg-[var(--tile)] p-2.5 px-3"
+                    className="tile rv flex flex-col justify-between rounded-[3px] bg-[var(--tile)] p-2.5 px-3"
                     style={{ aspectRatio: "1" }}
                   >
                     <span className="font-mono text-[10px] text-[var(--subtle)]">
@@ -231,7 +231,7 @@ function Projects() {
           <h2 id="more-h" className="rv mb-6 font-serif text-[clamp(34px,4vw,48px)] font-normal leading-none tracking-[-0.01em]">
             More projects
           </h2>
-          <div className="plain grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-5 rounded-[20px] p-3">
+          <div className="grid gap-6 sm:grid-cols-2">
             {more.map((m) => {
               return (
                 <button
@@ -241,8 +241,8 @@ function Projects() {
                   className="wcard group rv block w-full border-0 bg-transparent p-0 text-left"
                 >
                   <div
-                    className="frame relative overflow-hidden rounded-[18px] border border-[var(--line)]"
-                    style={{ aspectRatio: "7 / 3", background: m.bg }}
+                    className="frame relative overflow-hidden rounded-[3px] border border-[var(--line)]"
+                    style={{ aspectRatio: "7 / 5", background: m.bg }}
                   >
                     <ProjectCover p={m} />
                     <PeekOverlay id={m.id} />
@@ -263,7 +263,7 @@ function Projects() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1100px] px-5 md:px-8">
+    <div className="w-full pb-28">
       <section className="pt-28">
         <h1 className="bi d2 m-0 font-serif text-[clamp(48px,7vw,96px)] font-normal leading-[0.95] tracking-[-0.015em]">
           Projects &amp; experiments
@@ -285,7 +285,7 @@ function Projects() {
                 type="button"
                 onClick={() => setFilter(f.id)}
                 aria-pressed={on}
-                className="chip inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm"
+                className="chip inline-flex min-h-11 items-center gap-2 rounded-[3px] border px-4 text-sm"
                 style={{
                   borderColor: on ? "var(--fg)" : "var(--line)",
                   background: on ? "var(--tile)" : "transparent",
@@ -301,7 +301,7 @@ function Projects() {
       </section>
 
       <section aria-label="Project list" className="pt-10">
-        <div className="plain grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-x-5 gap-y-8 rounded-[20px] p-3">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-x-6 gap-y-12">
           {visible.map((p) => (
             <button
               key={p.id}
@@ -316,7 +316,7 @@ function Projects() {
               className="wcard group rv block w-full border-0 bg-transparent p-0 text-left"
             >
               <div
-                className="frame relative overflow-hidden rounded-[18px] border border-[var(--line)]"
+                className="frame relative overflow-hidden rounded-[3px] border border-[var(--line)]"
                 style={{ aspectRatio: "7 / 5", background: p.bg }}
               >
                 <ProjectCover p={p} />
@@ -327,13 +327,8 @@ function Projects() {
                   <span className="flex items-center gap-2">
                     <span className="text-base font-medium">{p.name}</span>
                     {p.org && (
-                      <span className="rounded-full bg-[var(--tile)] px-2 py-0.5 font-mono text-[10px] text-[var(--muted)]">
-                        @ {p.org}
-                      </span>
+                      <span className="text-[15px] text-[var(--subtle)]">at {p.org}</span>
                     )}
-                  </span>
-                  <span className="font-mono text-[11px] text-[var(--subtle)]">
-                    {p.kind}
                   </span>
                 </div>
                 <div className="mt-1.5 text-[15px] text-[var(--muted)]">

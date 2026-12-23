@@ -254,7 +254,7 @@ export default function ProjectTeardown({ id, spec }: { id: string; spec: Teardo
       </h2>
       <p className="m-0 mt-3 max-w-[640px] text-[16px] leading-[1.6] text-[var(--muted)]">{spec.intro}</p>
 
-      <div ref={stage} className="relative mt-8 rounded-[20px] border border-[var(--line)] bg-white p-4 md:p-6">
+      <div ref={stage} className="relative mt-8 rounded-[3px] border border-[var(--line)] bg-white p-4 md:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#868686]">
             <span className={`h-2 w-2 rounded-full ${done ? "bg-[#2fa36b]" : "bg-[#f2a900]"} ${playing ? "twinkle" : ""}`} />
@@ -277,7 +277,7 @@ export default function ProjectTeardown({ id, spec }: { id: string; spec: Teardo
               type="button"
               aria-pressed={selected === i}
               onClick={() => setSelected((v) => (v === i ? null : i))}
-              className={`inline-flex h-10 items-center gap-2 rounded-[10px] border px-3.5 text-[14px] transition-colors ${
+              className={`inline-flex h-10 items-center gap-2 rounded-[3px] border px-3.5 text-[14px] transition-colors ${
                 selected === i ? "gloss" : "border-[var(--line)] bg-[#f6f5f0] text-[#3d3d3d] hover:border-[var(--line-strong)]"
               }`}
             >
@@ -375,7 +375,7 @@ export default function ProjectTeardown({ id, spec }: { id: string; spec: Teardo
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? "Pause the simulation" : "Play the simulation"}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] border border-[var(--line)] bg-[#f6f5f0] text-[#141414]"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-[3px] border border-[var(--line)] bg-[#f6f5f0] text-[#141414]"
           >
             {playing ? (
               <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="1" y="0" width="3.5" height="12" rx="1" /><rect x="7.5" y="0" width="3.5" height="12" rx="1" /></svg>
@@ -420,7 +420,7 @@ export default function ProjectTeardown({ id, spec }: { id: string; spec: Teardo
         )}
       </div>
 
-      <dl className="m-0 mt-4 grid grid-cols-2 overflow-hidden rounded-[16px] border border-[var(--line)] md:grid-cols-4">
+      <dl className="m-0 mt-4 grid grid-cols-2 overflow-hidden rounded-[3px] border border-[var(--line)] md:grid-cols-4">
         {spec.facts.map(([k, v], i) => (
           <div
             key={k}

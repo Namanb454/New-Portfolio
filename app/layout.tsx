@@ -1,34 +1,15 @@
 import type { Metadata } from "next";
-import { Caveat, Inter, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import SmoothScroll from "@/components/SmoothScroll";
 import RouteShell from "@/components/RouteShell";
 import { Toaster } from "@/components/ui/sonner";
 
-const serif = Newsreader({
-  variable: "--font-newsreader",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const hand = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-  weight: ["500"],
-});
-
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
@@ -45,7 +26,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${serif.variable} ${inter.variable} ${hand.variable} ${jetbrains.variable} antialiased`}
+        className={`${archivo.variable} antialiased`}
       >
         <ThemeProvider>
           <SmoothScroll>
