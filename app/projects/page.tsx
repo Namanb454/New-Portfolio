@@ -5,7 +5,11 @@ import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import ProjectCover from "@/components/ProjectCover";
 import ProjectTeardown from "@/components/teardown/ProjectTeardown";
+import { scrollToTarget } from "@/components/SmoothScroll";
 import PeekOverlay from "@/components/teardown/PeekOverlay";
+import LiveSite from "@/components/LiveSite";
+import PromptBlock from "@/components/PromptBlock";
+import { PROMPTS } from "@/lib/prompts";
 import { TEARDOWNS } from "@/lib/teardowns";
 import { PROJECTS as RAW, STACK, type Group } from "@/lib/projects";
 
@@ -113,9 +117,24 @@ function Projects() {
             {selected.href && (
               <span aria-hidden className="h-3.5 w-px bg-[var(--line)]" />
             )}
+            {PROMPTS[selected.id] && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById("prompt");
+                    if (el) scrollToTarget(el.getBoundingClientRect().top + window.scrollY - 64);
+                  }}
+                  className="va inline-flex min-h-11 items-center border-0 bg-transparent px-3.5 font-medium"
+                >
+                  <span className="ul">Get the prompt</span>
+                </button>
+                <span aria-hidden className="hidden h-3.5 w-px bg-[var(--line)] sm:block" />
+              </>
+            )}
             <Link
               href="/book-a-call"
-              className="va inline-flex items-center gap-1.5 pl-3.5 text-[var(--muted)]"
+              className={`va inline-flex items-center gap-1.5 text-[var(--muted)] ${PROMPTS[selected.id] ? "sm:pl-3.5" : "pl-3.5"}`}
             >
               <span className="ul">Build something similar</span>
               <svg
@@ -135,14 +154,18 @@ function Projects() {
           </div>
         </article>
 
-        <div className="bi d4 mt-10">
-          <div
-            className="relative overflow-hidden rounded-[20px] border border-[var(--line)]"
-            style={{ aspectRatio: "16 / 9", background: selected.bg }}
-          >
-            <ProjectCover p={selected} />
+        {selected.site ? (
+          <LiveSite key={`site-${selected.id}`} name={selected.name} src={selected.site.src} scene={selected.site.scene} />
+        ) : (
+          <div className="bi d4 mt-10">
+            <div
+              className="relative overflow-hidden rounded-[20px] border border-[var(--line)]"
+              style={{ aspectRatio: "16 / 9", background: selected.bg }}
+            >
+              <ProjectCover p={selected} />
+            </div>
           </div>
-        </div>
+        )}
 
         <section className="pt-12">
           <dl className="rv m-0 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-6 border-b border-[var(--line)] pb-8">
@@ -163,6 +186,10 @@ function Projects() {
             {selected.overview}
           </p>
         </section>
+
+        {PROMPTS[selected.id] && (
+          <PromptBlock key={`prompt-${selected.id}`} name={selected.name} text={PROMPTS[selected.id]} />
+        )}
 
         {TEARDOWNS[selected.id] && (
           // keyed so switching projects starts the new teardown from zero

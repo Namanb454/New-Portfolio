@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Space orbital tugs</title>
+<meta name="claude:search" content="Landing page for Space, a fictional orbital tug company that refuels, moves and retires satellites. Scrolling moves a camera through a realistic real-time 3D mission above Earth: approach, docking, refuelling, a higher orbit and re-entry. Includes a 3D spacecraft viewer, a true-scale orbit calculator and a departures table.">
+<meta name="description" content="Space sends a small tug to satellites in orbit. It refuels them, moves them, or brings them down.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/",
+"topojson-client":"https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm",
+"d3-geo":"https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/+esm"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<a class="skip" href="#tug">Skip the mission</a>
+<header class="nav" id="nav">
+  <a class="logo" href="#top">Space</a>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#tug">The tug</a><a href="#orbits">Orbits</a><a href="#departures">Departures</a></nav>
+  <a class="btn small" href="#contact">Book a tow</a>
+</header>
+<main>
+<section class="flight" id="top" aria-label="A mission, from approach to re-entry">
+  <i class="anchor" id="services"></i>
+  <div class="stage" id="v-flight">
+    <div class="cap hero" data-in="-1" data-out=".38">
+      <h1>Your satellite isn’t dead. It’s out of fuel.</h1>
+      <p>We send a small tug up to meet it. The tug can refuel it, move it, or bring it down cleanly.</p>
+      <div class="row"><a class="btn" href="#contact">Book a tow</a><button class="btn line" id="go" type="button">Watch the mission</button></div>
+    </div>
+    <div class="cap" data-in=".72" data-out="1.3">
+      <h2>First, we find it</h2>
+      <p>Both craft are doing over 27,000 km/h. The tug matches that speed exactly, then drifts in from behind.</p>
+    </div>
+    <div class="cap" data-in="1.7" data-out="2.25">
+      <h2>Then we hold on</h2>
+      <p>Three arms close around the metal ring that once bolted the satellite to its rocket. Almost every satellite has one.</p>
+    </div>
+    <div class="cap" data-in="2.7" data-out="3.28">
+      <h2>Refuel</h2>
+      <p>We top up the tank through the same valve that filled it on the ground. Your satellite never leaves its orbit.</p>
+      <div class="gauge" aria-hidden="true"><span><b id="fuel">4</b>% propellant</span><i><u id="fuelbar"></u></i></div>
+    </div>
+    <div class="cap" data-in="3.72" data-out="4.25">
+      <h2>Relocate</h2>
+      <p>Dropped off in the wrong orbit, or needed somewhere new? We tow it there and save its own fuel.</p>
+    </div>
+    <div class="cap" data-in="4.72" data-out="99">
+      <h2>Retire</h2>
+      <p>When it’s finally done, we pull it low enough to burn up, so it isn’t circling as junk.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tug" id="tug">
+  <div class="view" id="v-studio" role="img" aria-label="3D model of the tug. Drag to turn it."></div>
+  <div class="side"><h2>One tug, about the size of a fridge</h2><p class="lead">Drag to turn it, or pick a part.</p><div class="parts" id="parts"></div></div>
+</section>
+
+<section class="orbits" id="orbits">
+  <div class="view" id="v-orbit"></div>
+  <div class="panel">
+    <h2>Where is yours?</h2>
+    <p class="lead">The orbit is drawn to scale. One second here is ten minutes up there.</p>
+    <output id="oalt" for="alt">550 km</output>
+    <label for="alt">Altitude</label><input id="alt" type="range" min="0" max="1000" value="100">
+    <div class="chips" id="chips"></div>
+    <dl><div><dt>One lap takes</dt><dd id="oper"></dd></div><div><dt>Speed</dt><dd id="ospd"></dd></div><div><dt>Left alone, it stays up</dt><dd id="olife"></dd></div></dl>
+    <p id="owho"></p>
+  </div>
+</section>
+
+<section class="board" id="departures">
+  <div class="bhead"><h2>Next departures</h2><p>Each launch has room for a few tows. Sample schedule.</p></div>
+  <table><thead><tr><th>Date</th><th>Destination</th><th class="x">Altitude</th><th>Seats</th><th><span class="vh">Action</span></th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+
+<section class="contact" id="contact">
+  <div class="view" id="v-night"></div>
+  <div class="cbody">
+    <h2>Running low up there?</h2>
+    <p class="lead">Tell us which satellite. We’ll reply with the earliest tug that can reach it.</p>
+    <form id="form" novalidate>
+      <div><label for="sat">Satellite name or number</label><input id="sat" name="sat" autocomplete="off" required></div>
+      <div><label for="mail">Work email</label><input id="mail" name="mail" type="email" autocomplete="email" required></div>
+      <button class="btn">Book a tow</button><p id="msg" role="status"></p>
+    </form>
+  </div>
+  <footer><span>Space</span><p>Concept project for a fictional company.</p></footer>
+</section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
