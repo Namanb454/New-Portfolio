@@ -165,4 +165,35 @@ INTERACTION AND QUALITY
 - Write short, plain, specific copy. No invented awards, testimonials or statistics.
 
 When it's built, take screenshots of every section and of the moves in between, on desktop and mobile. Fix anything that looks fake, too dark, overexposed, cropped or overlapping before you finish.`,
+  runout: `Build a one-page website for a made-up company called Runout. It rescues old recordings for record labels, broadcasters and museums, and turns them into a library people can search and play. The name comes from the last groove on a record.
+
+Use plain HTML, CSS and JavaScript modules with three.js from a CDN. No build step, no photos, no video, no 3D model files and no audio files. Everything you see and hear is made in code.
+
+The look
+It must look like a photograph, never like a cartoon or an illustration. The setting is an old recording room in late sun. A 1950s record player sits on a worn oak desk: walnut case, chipped cream enamel, a cast metal platter with speed dots, an S-shaped chrome arm. Behind it are shelves full of records and a valve amplifier with glowing glass valves. Sun comes low through a wooden window frame and casts real shadows.
+- Draw the wood grain, chipped paint, worn metal and dust with shaders and canvas.
+- Make the record show long streaks of light along its grooves, the way real vinyl does.
+- Light the room from itself: render it once and use that for reflections.
+- Finish like a camera: shallow focus, soft shadows that spread with distance, contact shade, slight glow, film-like highlights, a little grain.
+- Colours: near-black brown, warm cream, and one deep label red. Type: Familjen Grotesk, very large and bold.
+
+The scroll story (one tall section with a pinned screen; scrolling moves the camera)
+1. "Save the sound before it fades." A record leaves its sleeve and lands on the player.
+2. "Every play wears it away." The needle drops, seen close up.
+3. "This is the groove." The camera dives inside. The groove is now a canyon of black vinyl with grit, fibres and gouges, and a huge amber diamond rides through it.
+4. "We read it with light." The diamond lifts away and a line of light sweeps forward, clearing the dirt and rebuilding the walls. The sound turns clean as it passes.
+5. "Now take it for a spin." The player from above. Drag the record and the sound follows your hand, forwards and backwards. Buttons for 33, 45 and 78.
+6. "Then nothing is lost on a shelf again." The camera rises to the shelves.
+
+Then
+- An archive with a search box and mood filters. Choosing a recording sends the old record back to its sleeve and lays down the new one, with its own printed label and its own tune.
+- A full red section with a before-and-after sound wave. Dragging the handle changes what you hear.
+- A cream section with a large list of formats and what goes wrong with each, then what the client gets back.
+- A contact form over the same room in the evening, lit by the valves. Say clearly that it is a demo.
+
+Sound
+Write short jazz loops in code with Web Audio: electric piano, bass, brushes and a soft lead. Play them through an AudioWorklet that reads the loop at the record's real speed, including backwards. Add crackle, hiss and a narrow, worn tone for the damaged version. Keep sound off until the visitor asks for it.
+
+Quality
+Every scene needs its own layout. The knobs on the player must work. It must work on phones, with a keyboard and with reduced motion. Aim for 60 frames a second, and lower the picture's sharpness a little on slower computers instead of dropping frames. Use short, plain sentences.`,
 };

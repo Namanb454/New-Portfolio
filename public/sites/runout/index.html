@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Runout audio archives</title>
+<meta name="description" content="Runout rescues old recordings for record labels, broadcasters and museums, and turns them into a library you can search and play.">
+<meta name="theme-color" content="#120a06">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23120a06'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23a3261c'/%3E%3Ccircle cx='16' cy='16' r='1.6' fill='%23f2e6cb'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#archive">Skip to the archive</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="nav">
+  <a class="logo" href="#top">Runout</a>
+  <nav aria-label="Main"><a href="#archive">Archive</a><a href="#compare">Before and after</a><a href="#formats">What we rescue</a></nav>
+  <button class="snd" type="button" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl">Turn on sound</span></button>
+  <a class="btn small" href="#contact">Start a rescue</a>
+</header>
+<main id="top">
+<section class="walk" aria-label="How a recording is saved">
+  <div class="stage">
+    <div class="cap hero" data-in="-1" data-out=".075">
+      <h1>Save the sound before it fades</h1>
+      <div class="foot"><p>Runout rescues old recordings for record labels, broadcasters and museums, and turns them into a library you can search and play.</p>
+      <div class="acts"><button class="btn play" type="button">Play the record</button><a class="link" href="#contact">Start a rescue</a></div></div>
+    </div>
+    <div class="cap wear" data-in=".125" data-out=".235"><h2>Every play wears it away</h2><p>A needle drags through the groove each time you listen. Dust, scratches and heat do the rest.</p></div>
+    <div class="cap deep" data-in=".335" data-out=".445"><h2>This is the groove</h2><p>It’s thinner than a hair, and its walls are the music. The grit and gouges are what you hear as crackle.</p></div>
+    <div class="cap mend" data-in=".475" data-out=".615"><h2>We read it with light</h2><p>We photograph the whole surface without touching it, then rebuild the damaged walls. Listen as the line passes.</p></div>
+    <div class="cap spin" data-in=".70" data-out=".865"><h2>Now take it for a spin</h2><p>Drag the record. The sound follows your hand, forwards and backwards.</p>
+      <div class="speeds" role="group" aria-label="Record speed"><button type="button" data-rpm="33.33" aria-pressed="true">33</button><button type="button" data-rpm="45" aria-pressed="false">45</button><button type="button" data-rpm="78" aria-pressed="false">78</button><span>turns a minute</span></div></div>
+    <div class="cap all" data-in=".925" data-out="1.2"><h2>Then nothing is lost on a shelf again</h2></div>
+  </div>
+</section>
+
+<section class="archive" id="archive" aria-labelledby="ah">
+  <div class="panel">
+    <h2 id="ah">Pull a record</h2>
+    <p>Search this sample archive, then choose one to put it on the player.</p>
+    <label class="find"><span class="vh">Search the archive</span><input id="q" type="search" placeholder="Try 1958, tape or late night" autocomplete="off"></label>
+    <div class="moods" role="group" aria-label="Mood"></div>
+    <p class="count" role="status"></p>
+    <ul class="list"></ul>
+  </div>
+  <p class="now" aria-live="polite"></p>
+</section>
+
+<section class="compare" id="compare" aria-labelledby="ch">
+  <div class="ctop"><h2 id="ch">Hear what was hiding</h2><button class="btn cplay" type="button">Play it</button></div>
+  <div class="wave"><canvas id="wave" aria-hidden="true"></canvas><input id="mix" type="range" min="0" max="100" value="50" aria-label="Move between the recording as found and the restored recording"><div class="handle" aria-hidden="true"></div></div>
+  <div class="ends"><span>As we found it</span><span>Restored</span></div>
+</section>
+
+<section class="formats" id="formats" aria-labelledby="fh">
+  <h2 id="fh">If it holds sound, we can probably save it</h2>
+  <ul class="fl"></ul>
+  <div class="get"><h3>What comes back to you</h3>
+    <dl><div><dt>The original</dt><dd>Cleaned, in a new sleeve or box, with a note on its condition.</dd></div><div><dt>A preservation copy</dt><dd>An untouched transfer at 96 kHz and 24 bits, damage and all.</dd></div><div><dt>A listening copy</dt><dd>The restored version, ready to release, broadcast or play in a gallery.</dd></div><div><dt>A searchable record</dt><dd>Title, people, date, place and format, linked to the audio.</dd></div></dl></div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="oh">
+  <form novalidate>
+    <h2 id="oh">What’s in your boxes?</h2>
+    <div class="row"><label>Your name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+    <fieldset><legend>What do you have?</legend><div class="chips"></div></fieldset>
+    <label class="amt">About how many recordings? <output>250</output><input name="n" type="range" min="0" max="100" value="48"></label>
+    <button class="btn" type="submit">Ask for a survey</button>
+    <p class="msg" role="status"></p>
+    <p class="fine">Runout is a made-up company, so this form doesn’t send anything.</p>
+  </form>
+  <footer><span class="logo">Runout</span><span>Named after the last groove on a record</span><a href="#top">Back to the first groove</a></footer>
+</section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
