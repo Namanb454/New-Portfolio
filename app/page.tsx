@@ -1,5 +1,5 @@
-import Hall from "@/components/hall/Hall";
+import Machine from "@/components/machine/Machine";
 
 export default function Home() {
-  return <Hall />;
+  return <Machine />;
 }
