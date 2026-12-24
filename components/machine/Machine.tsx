@@ -21,6 +21,7 @@ const LINES: Record<string, string> = {
   foolscap: "A storm of paper turns into three neat stacks, and the AI catches a $540 mistake on the way.",
   runout: "A needle drops, then you dive into the groove, where the damage is repaired and the crackle turns to music.",
   leadline: "One long dive, from a grey morning sea to smoking vents at 2,400 metres, where sound draws the map.",
+  fourthwheel: "You are standing inside a watch. Wind it up, walk between the wheels, then step out and hold it.",
   tarn: "Scroll and the roof comes off a lake house. Then you walk through it as the day turns to night.",
 };
 

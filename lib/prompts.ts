@@ -234,4 +234,56 @@ Make surf, a quiet underwater hum, the rumble of the vents and a sonar ping with
 
 Quality
 Every scene needs its own layout. Use true ocean facts, and keep sea life small, distant and half seen. It must work on phones, with a keyboard and with reduced motion. Aim for 60 frames a second: work out the waves once per frame into a texture, prepare every scene while loading, and lower the picture's sharpness a little on slower computers instead of dropping frames. Use short, plain sentences.`,
+  fourthwheel: `Build a landing page for Fourth Wheel, an invented company that makes forty hand-wound watches a year. It must not look like a product page. The visitor has shrunk and is standing inside the watch.
+
+The idea. The movement is a hall as big as a cathedral. At the far end is the back of the dial: a round window of glowing glass, 30 metres wide, with its Roman numerals reversed because we see it from behind. Gears the size of buildings hang in front of it. Everything is still, dark and silent until the visitor winds it. Then the whole hall wakes up.
+
+Tech. Plain HTML, CSS and JavaScript modules, three.js 0.169 from a CDN, no build step, no photos, no video, no downloaded models. Everything is modelled in code and rendered live. It has to look real, never like a cartoon or an illustration.
+
+The hall
+- One world unit is one metre. A drum 18.6 m in radius with ribs and rivets. A floor of worn dark steel plates that reflects the glowing dial, more sharply where it is polished.
+- A real gear train that meshes: barrel 80 teeth into a 10-leaf pinion, centre 64 into 8, third 60 into 8, fourth 80 into 8, a 15-tooth escape wheel, a lever with two ruby pallets, and a balance wheel with screws and a breathing hairspring. Calculate each starting angle so the teeth interlock.
+- Shafts sit in ruby bearings with gold settings, held by dark steel girders.
+- Metal: physically based, with circular brushing and bevelled edges. Add real wear in the shader: cast grain, small dents, dirt in the hollows, bright worn edges and fine scratches. Brass, gold, blackened steel, blued steel.
+- Metal must reflect the hall itself, not a made-up gradient: photograph the lit hall once from the middle with a cube camera, and use that as the reflection map.
+- The walls are riveted steel plates with stains and seams. The ribs are I-beams with rows of hex bolts. The girders are cut open like a bridge, with bolted hubs. Screws are blued, slotted and set in gold.
+- Rubies are deep red glass: dark in the middle, with light gathering at the rim.
+- An adult in a hat and long coat and a child with a ponytail stand hand in hand on the floor, as silhouettes, to give scale. Their limbs must taper and bend like real ones.
+
+The light
+- A warm lamp and a cool lamp inside the hall, so the metal has shape and colour even in shadow.
+- One sun outside the dial, with shadows. The numerals and the real hands block it.
+- Real light beams: at half resolution, step along each view ray, check the sun's shadow map at each step, and add light scattering that is stronger towards the sun. Keep the haze low so the blacks stay deep. Dust is visible only where a beam hits it.
+- Then contact shading, depth of field, bloom, fine grain, AgX tone mapping and a little extra contrast. Blacks must be black: no orange fog over everything.
+- Four moods: Dawn, Day, Dusk, Night. Start with the one that fits the visitor's real clock. Night is blue outside and lamp-gold inside.
+
+The walk (one pinned section, about 1500vh, smooth camera path)
+1. "You are inside a watch." A round "Hold to wind" button with a progress ring. Winding tightens the spring, brings up the light and starts the wheels. The headline becomes "Now it's awake". Scrolling winds it too, so nobody gets stuck.
+2. "One spring moves all of this": up beside the open barrel.
+3. "This is the heartbeat": under the balance wheel. A "Stop time" button freezes the wheels and the dust in the air.
+4. "Mind the wheel": fly between the spokes of the turning fourth wheel. Turn it with the scroll so a spoke never hits the camera.
+5. "It's 14:32 out there": floor level, the two people in front of the huge dial, whose hands show the visitor's real time. Buttons change the light outside.
+6. Fly into the glass, a flash of light, and out: a slow close-up of the turning tourbillon, then pull back: "All of that is 36 mm wide". The watch lies in a pool of light on a dark table.
+
+The watch (the premium object at the end)
+- An open-dial tourbillon in rose gold, drawn in millimetres. You look down through the dial at the machinery, about 3 mm deep.
+- At 6 o'clock a tourbillon: balance wheel, blue hairspring, lever and escape wheel inside a polished three-armed cage that turns once a minute and shows the seconds. At 12 the mainspring barrel, between them the gold wheels, all turning at the right speeds.
+- Black-gold bridges with straight brushing or stripes on the faces and polished rose gold bevels on every edge. Rubies in gold settings, blued slotted screws.
+- A ring of deep lacquer (black, blue, green, wine or silver) with applied, solid gold Roman numerals and glowing dots. Gold hands with a pale glowing centre.
+- Case: a thin polished bezel, a brushed step, a finely fluted band, slim lugs, a fluted crown with a ruby in the end. Rose gold or platinum.
+- Alligator strap: large square scales in the middle, small ones at the edges, fine stitching.
+- Light it like a jeweller's window: dark walls, one tall window and one soft lamp to reflect, so the gold has bright and dark bands.
+
+After the walk
+- "Take one with you": choose dial, case and strap from large round swatches, each group showing the name of the current choice in big letters. The heading and engraving are on the left, the watch in the middle, the choices, price and "Ask for this one" on the right. The room takes a colour that suits the dial. Turn the watch over and engrave your own words on the back. The price updates.
+- "Still there at 3 a.m.": the lights go out, the hands, hour dots and seconds pointer glow, and there is a short form that says clearly it is a demo.
+
+Type. Bodoni Moda, very large and tight, for headlines. Hanken Grotesk for everything else. Cream on near-black, one ruby red. The opening line fills the full width at the very bottom of the screen, so the machine stays visible above it. Later lines are two short rows at the bottom, except "Mind the wheel", which fills the screen. Actions are large round buttons opposite the text.
+
+Sound (off until asked). Made in code: heavy metal knocks in a long echo while inside, a tiny quick tick once outside.
+
+Quality
+- Aim for 60 frames a second: share one compiled shader between metals with the same finish, merge everything that doesn't move, skip sun shadows on faces turned away from it, lower the sharpness when frames run slow, and prepare the outside scene in small steps before it is needed.
+- Phone, tablet and desktop. Keyboard control for everything, visible focus, reduced-motion support, and a readable page when 3D is not available.
+- Look at screenshots of every scene on desktop and phone, and keep fixing until each one could be a film still.`,
 };

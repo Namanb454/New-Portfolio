@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fourth Wheel watches</title>
+<meta name="description" content="Walk through the great hall inside a hand-wound watch. Wind it, stop time, and step out through the dial.">
+<meta name="theme-color" content="#0c0a09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230c0a09'/%3E%3Ccircle cx='16' cy='16' r='12' fill='%23f3e3c2'/%3E%3Cpath d='M16 16V7M16 16l6 4' stroke='%230c0a09' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#yours">Skip to choosing a watch</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="flash" aria-hidden="true"></div>
+<header class="nav">
+  <a class="logo" href="#top">Fourth Wheel</a>
+  <button class="snd" type="button" aria-pressed="false">Sound on</button>
+  <a class="own" href="#yours">Own one</a>
+</header>
+<main id="top">
+<section class="walk" aria-label="A walk through the watch">
+  <div class="stage">
+    <div class="cap hero" data-in="-1" data-out=".055">
+      <h1><span class="a">You are inside a watch</span><span class="b" aria-hidden="true">Now it’s awake</span></h1>
+      <div class="foot"><p class="a">It stopped years ago. Nobody has wound it since.</p><p class="b" aria-hidden="true">Scroll to walk through.</p>
+      <button class="round wind" type="button"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55"/><circle class="p" cx="60" cy="60" r="55" pathLength="1"/></svg><span>Hold to wind</span></button></div>
+      <output class="vh hrs">No power left</output>
+    </div>
+    <div class="cap spring" data-in=".135" data-out=".235"><h2>One spring moves all of this</h2><p>Forty turns of the crown coil it tight. It takes two days to let go.</p></div>
+    <div class="cap beat" data-in=".325" data-out=".49"><div><h2>This is the heartbeat</h2><p>The wheel swings, a lever drops, and one tooth gets through. That’s a tick.</p></div><button class="round stop" type="button" aria-pressed="false">Stop time</button></div>
+    <div class="cap mind" data-in=".555" data-out=".605"><h2>Mind the wheel</h2></div>
+    <div class="cap dial" data-in=".69" data-out=".80"><h2>It’s <time>10:09</time> out&nbsp;there</h2><div class="sky" role="group" aria-label="Light outside"><span>Change the light outside</span></div></div>
+    <div class="cap tiny" data-in=".985" data-out="1.10"><h2>All of that is 36&nbsp;mm wide</h2><p>We make forty a year, by hand. The small cage at the bottom turns once a minute.</p></div>
+  </div>
+</section>
+<section class="yours" id="yours">
+  <div class="ystage">
+    <div class="yhead"><h2>Take one with you</h2></div>
+    <form class="opts" onsubmit="return false"></form>
+    <div class="yback"><button class="btn turn" type="button" aria-pressed="false">Turn it over</button>
+      <label class="eng"><span>Engrave the back</span><input id="words" maxlength="34" autocomplete="off" placeholder="Up to 34 letters"></label></div>
+    <div class="buy"><p class="price"><b>€96,000</b><span class="vh sum"></span></p><a class="btn ask" href="#contact">Ask for this one</a></div>
+  </div>
+</section>
+<section class="night" id="contact">
+  <div class="nstage">
+    <h2>Still there at 3&nbsp;a.m.</h2>
+    <form class="join" novalidate>
+      <p>Leave your details and we’ll write when one of the forty places opens.</p>
+      <label><span>Name</span><input name="name" autocomplete="name"></label>
+      <label><span>Email</span><input name="email" type="email" autocomplete="email"></label>
+      <button class="btn" type="submit">Join the list</button>
+      <p class="msg" role="status"></p>
+      <p class="fine">Your choice: <span class="sum"></span></p>
+    </form>
+    <footer><span>Fourth Wheel is an invented company, made as a design demo. The form sends nothing.</span><a href="#top">Go back inside</a></footer>
+  </div>
+</section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
