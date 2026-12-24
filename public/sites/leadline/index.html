@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leadline deep-sea survey</title>
+<meta name="description" content="Leadline dives to 2,400 metres in its own three-person submersible, and comes back with a map, footage and samples.">
+<meta name="theme-color" content="#0a1a20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f2b100'/%3E%3Cpath d='M16 3v11' stroke='%230a1a20' stroke-width='2.5'/%3E%3Cpath d='M13 14h6l2.4 13h-10.8z' fill='%230a1a20'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#map">Skip the dive</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="nav">
+  <a class="logo" href="#top">Leadline</a>
+  <nav aria-label="Main"><a href="#map">The map</a><a href="#work">What we survey</a><a href="#craft">The submersible</a><a href="#day">A dive day</a></nav>
+  <button class="snd" type="button" aria-pressed="false">Turn on sound</button>
+  <a class="btn small" href="#contact">Plan a dive</a>
+</header>
+<main id="top">
+<section class="walk" aria-label="One dive, from the surface to 2,400 metres">
+  <div class="stage">
+    <div class="rope"><canvas id="rope" aria-hidden="true"></canvas><ol class="marks" aria-hidden="true"></ol>
+      <div class="lead" role="slider" tabindex="0" aria-label="Depth" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="2400" aria-valuenow="0"><canvas id="lead" aria-hidden="true"></canvas><output><b>0</b> m</output></div></div>
+    <div class="cap hero" data-in="-1" data-out=".062">
+      <h1>Most of the sea floor has never been seen</h1>
+      <div class="foot"><p>Leadline goes down and looks. We dive to 2,400 metres in our own submersible, and come back with a map.</p><div class="acts"><button class="btn dive" type="button">Start the dive</button><span>or drag the lead weight</span></div></div>
+    </div>
+    <div class="cap under" data-in=".165" data-out=".262"><h2>Then the noise stops</h2><p>No wind, no engine, no swell. From here the submersible sinks under its own weight, about 35 metres a minute.</p></div>
+    <div class="cap red" data-in=".305" data-out=".425"><h2>Red is the first colour to go</h2><p>Water swallows red light within metres, then orange, then yellow. By 200 metres almost everything is blue.</p><button class="btn lampb" type="button" aria-pressed="false">Shine a lamp on it</button></div>
+    <div class="cap night" data-in=".475" data-out=".575"><h2>Below here it’s always night</h2><p>The last sunlight gives out near 1,000 metres. After that there are our lamps, and the animals’ own.</p><p class="tip">Move to aim the lamps</p></div>
+    <div class="cap smoke" data-in=".635" data-out=".76"><h2>Then the floor starts to smoke</h2><p>Sea water sinks into cracked rock, meets the heat below and bursts back out at up to 400°C. The black is metal, not ash.</p></div>
+    <div class="cap echo" data-in=".80" data-out=".965"><h2>Sound shows what light can’t</h2><p>Our lamps reach about 20 metres. One pulse of sound reaches the whole field, and every echo becomes a point on the map.<br><b class="tip">Tap the sea floor to send your own.</b></p></div>
+  </div>
+</section>
+
+<section class="map" id="map" aria-labelledby="mh">
+  <div class="mstage">
+    <div class="mtop"><h2 id="mh">Read the floor</h2><p>Drag to turn the map. Pick any two points to measure between them.</p></div>
+    <svg class="ruler" aria-hidden="true"><line/><circle r="7"/><circle r="7"/><text></text><text></text></svg>
+    <dl class="read"><div><dt>Straight line</dt><dd id="r1">0 m</dd></div><div><dt>Up or down</dt><dd id="r2">0 m</dd></div><div><dt>Deepest point</dt><dd id="r3">0 m</dd></div></dl>
+    <div class="mbtn"><button class="btn ping" type="button">Send another pulse</button><button class="btn line far" type="button">Measure the tallest chimney</button></div>
+    <p class="vh" id="mlive" role="status"></p>
+  </div>
+</section>
+
+<section class="work" id="work" aria-labelledby="wh">
+  <h2 id="wh">Reasons to go down</h2>
+  <ol class="depths">
+    <li><b>40 m</b><div><h3>Harbours and foundations</h3><p>We check piers, piles and outfalls while the port stays open.</p></div></li>
+    <li><b>300 m</b><div><h3>Wrecks</h3><p>We find them, film them and measure them, and leave everything where it lies.</p></div></li>
+    <li><b>1,500 m</b><div><h3>Cable routes</h3><p>We fly the route before the ship lays it, and find the rock that would wear it through.</p></div></li>
+    <li><b>2,400 m</b><div><h3>Living science</h3><p>We carry your instruments and sample jars, and hold still while they work.</p></div></li>
+  </ol>
+  <figure class="sheet"><figcaption><h3>What you get back</h3><p>A chart like this one, the 3D map it came from, every minute of footage and the raw soundings. Move across it to cut a slice through the sea floor.</p></figcaption>
+    <div class="chart"><canvas id="chart" aria-hidden="true"></canvas></div><div class="slice"><canvas id="slice" aria-hidden="true"></canvas></div>
+    <label class="vh" for="cut">Move the slice north or south</label><input class="vh" id="cut" type="range" min="0" max="100" value="58"></figure>
+</section>
+
+<section class="craft" id="craft" aria-labelledby="ch">
+  <div class="cstage">
+    <h2 id="ch">Three seats and a very thick window</h2>
+    <div class="part"><h3></h3><p></p></div>
+    <div class="tabs" role="group" aria-label="Parts of the submersible"></div>
+    <button class="btn apart" type="button" aria-pressed="false">Take it apart</button>
+  </div>
+</section>
+
+<section class="day" id="day" aria-labelledby="dh">
+  <div class="dtop"><h2 id="dh">A dive takes all day</h2><div class="now"><b class="clock">08:55</b><span class="deep">0 m</span></div></div>
+  <div class="prof"><svg viewBox="0 0 1000 380" preserveAspectRatio="none" aria-hidden="true"><path class="fill"/><path class="ln"/></svg><i class="dot" aria-hidden="true"></i><ol class="hrs" aria-hidden="true"></ol><input id="hour" type="range" min="420" max="1020" step="5" value="535" aria-label="Time of day"></div>
+  <p class="what" aria-live="polite"></p>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="oh">
+  <form novalidate>
+    <h2 id="oh">Where should we look?</h2>
+    <div class="row"><label>Your name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+    <fieldset><legend>What’s down there?</legend><div class="chips"></div></fieldset>
+    <label class="amt">How deep? <output></output><input name="depth" type="range" min="10" max="2400" step="10" value="650"></label>
+    <button class="btn" type="submit">Plan a dive</button>
+    <p class="msg" role="status"></p>
+    <p class="fine">Leadline is a made-up company, so this form doesn’t send anything.</p>
+  </form>
+  <footer><span class="logo">Leadline</span><span>Named after the weighted rope sailors dropped to find the bottom</span><a href="#top">Dive again</a></footer>
+</section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

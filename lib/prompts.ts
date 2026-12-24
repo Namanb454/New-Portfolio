@@ -196,4 +196,42 @@ Write short jazz loops in code with Web Audio: electric piano, bass, brushes and
 
 Quality
 Every scene needs its own layout. The knobs on the player must work. It must work on phones, with a keyboard and with reduced motion. Aim for 60 frames a second, and lower the picture's sharpness a little on slower computers instead of dropping frames. Use short, plain sentences.`,
+  leadline: `Build a one-page website for a made-up company called Leadline. It is a small deep-sea survey team with its own three-person submersible. Research groups, cable companies and wreck investigators hire it to go down, look, and bring back a map. The name comes from the weighted rope sailors once dropped to find the bottom.
+
+Use plain HTML, CSS and JavaScript modules with three.js from a CDN. No build step, no photos, no video, no 3D model files and no audio files. Everything you see and hear is made in code.
+
+The idea
+The page is one dive, from the surface to 2,400 metres. A real-looking rope hangs down the left side, marked with cloth and leather the way sailors marked it. The lead weight on it shows the depth. Visitors can scroll, drag the weight, or press "Start the dive".
+
+The look
+It must look filmed, never like a cartoon or an illustration.
+- The submersible is safety yellow: a clear acrylic sphere with three seats between two long hulls, an arch of four lamps, a working arm, a sample basket, thrusters, bolts, seams, chips and stains. It is the only strong colour until the map appears.
+- Trace every pixel through air, surface and water, so the waterline can cut across the screen. Waves reflect the sky and the submersible, and bend what is below them.
+- Under water, light fades by colour: red first, then green, then blue. Add shafts of sun, ripples of light on the hull, drifting particles and bubbles.
+- Lamp beams light the water itself and cast real shadows.
+- Finish like a camera: slight glow, film-like highlights, a little grain.
+- Type: Sofia Sans Extra Condensed, very large and bold, with Sofia Sans for reading. Colours: near-black sea blue, pale chart blue and safety yellow.
+
+The scroll story (one tall section with a pinned screen; scrolling moves the camera)
+1. "Most of the sea floor has never been seen." A grey-blue morning, with the submersible floating in real waves.
+2. The camera sinks through the surface, half above and half below.
+3. "Then the noise stops." The submersible from below in sunlit water.
+4. "Red is the first colour to go." A colour card on the front loses its colours as the depth climbs to 200 metres. A button shines a lamp on it and the colours come back.
+5. "Below here it's always night." At 1,000 metres the lamps come on. Move to aim them. Small living lights and faint jellyfish drift in the dark.
+6. "Then the floor starts to smoke." Rock chimneys pour out black water beside red and white tube worms.
+7. "Sound shows what light can't." A sonar pulse spreads out and turns the dark sea floor into a coloured 3D map with contour lines. Tap to send more.
+
+Then
+- The map: drag to turn it, pick two points to measure between them, or send another pulse.
+- Four services, each set at its own depth, stepping down the page with giant numbers.
+- A printed survey sheet drawn from the same sea floor. Move across it to cut a slice through the ground.
+- The submersible in clear water: look at each part, turn it by hand, or take it apart.
+- A yellow section showing one dive day as a depth graph you can move through.
+- A contact form back at the surface at sunset. Say clearly that it is a demo.
+
+Sound
+Make surf, a quiet underwater hum, the rumble of the vents and a sonar ping with Web Audio. Change the mix with depth. Keep sound off until the visitor asks for it.
+
+Quality
+Every scene needs its own layout. Use true ocean facts, and keep sea life small, distant and half seen. It must work on phones, with a keyboard and with reduced motion. Aim for 60 frames a second: work out the waves once per frame into a texture, prepare every scene while loading, and lower the picture's sharpness a little on slower computers instead of dropping frames. Use short, plain sentences.`,
 };

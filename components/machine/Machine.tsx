@@ -20,15 +20,76 @@ const LINES: Record<string, string> = {
   daylong: "Scrolling moves the sun over a house, from sunrise until the battery runs the lights.",
   foolscap: "A storm of paper turns into three neat stacks, and the AI catches a $540 mistake on the way.",
   runout: "A needle drops, then you dive into the groove, where the damage is repaired and the crackle turns to music.",
+  leadline: "One long dive, from a grey morning sea to smoking vents at 2,400 metres, where sound draws the map.",
   tarn: "Scroll and the roof comes off a lake house. Then you walk through it as the day turns to night.",
 };
 
 type Engine = {
   frame: (T: number, t: number, dt: number, ptr: { x: number; y: number }) => number;
   fit: () => void;
+  talk: (line: number, step: (n: number) => void) => void;
+  fact: (i: number) => void;
   pick: (x: number, y: number) => string | null | undefined;
   dispose: () => void;
 };
+
+const CHIPS = ["TypeScript", "Python", "React", "Next.js", "Node.js", "NestJS", "FastAPI", "PostgreSQL", "MongoDB", "GraphQL", "LangGraph", "LangChain", "RAG", "MCP", "Voice AI", "AWS", "Docker", "Supabase", "Firebase", "Zustand", "Tailwind"];
+const PROOF = [
+  ["25+", "voice assessments run in free trials with 4 companies.", "GrowthYari"],
+  ["5 into 1", "data sources behind one schema. Reports went from 3 days to near-instant.", "Star Estate"],
+  ["20–30%", "lower cloud costs, driven by dashboards I built. An AI chatbot cut support tickets by 40%.", "XEqualTo"],
+  ["10 min", "or less for a wellness practitioner to go live and take bookings.", "Mono"],
+];
+const TALK = [
+  { lang: "English", say: "I saw your bulk pricing and want to understand delivery timelines.", reply: "Delivery is a little slow right now. Why should I trust a new supplier?", score: "Discovery 7 of 10, linked to the line you picked." },
+  { lang: "Hinglish", say: "Hum pehle do hafte ka pilot kar sakte hain, no lock-in.", reply: "Pilot ke baad price kya rahega?", score: "Objections 9 of 10, linked to the line you picked." },
+  { lang: "Hindi", say: "Wahi rate rahega, aur volume badhne par discount bhi milega.", reply: "Theek hai. Friday tak proposal bhej dijiye.", score: "Value 9 of 10, linked to the line you picked." },
+];
+
+/* Pick a line and follow it through the board: heard, understood, answered, scored */
+function Voice({ engine, ready }: { engine: React.RefObject<Engine | null>; ready: boolean }) {
+  const [run, setRun] = useState<{ k: number; step: number } | null>(null);
+  const go = (k: number) => {
+    setRun({ k, step: 0 });
+    if (engine.current) engine.current.talk(k, (step) => setRun({ k, step }));
+    else setRun({ k, step: 5 });
+  };
+  const t = run && TALK[run.k];
+  const now = !t ? "" : [
+    "The microphone picks it up.",
+    `Speech becomes text, and it knows this is ${t.lang}.`,
+    "The agent stays in character and plans its answer.",
+    `It answers out loud: “${t.reply}”`,
+    "The scoring service checks the call against 8 skills.",
+    t.score,
+  ][Math.max(0, Math.min(5, run.step))];
+  return (
+    <>
+      <div className="md:flex md:items-start md:justify-between md:gap-12">
+        <h2 className="display m-0 max-w-[620px] text-[clamp(30px,3.9vw,62px)]">It listens, answers and keeps score</h2>
+        <p className="m-0 mt-3 max-w-[400px] text-[15px] leading-[1.5] text-white/80 md:mt-1 md:text-[17px]">
+          What I’m building now: GrowthYari, voice interviews for hiring in English, Hindi and Hinglish. In pilots with 4 companies.{" "}
+          <Link href="/projects?p=growthyari" className="link text-white">See how it works</Link>
+        </p>
+      </div>
+      <div className="mt-auto">
+        <p className="m-0 min-h-[3em] max-w-[640px] text-[17px] leading-[1.5] md:min-h-0 md:text-[20px]" aria-live="polite">
+          {now || "Say a line to it and follow the light."}
+        </p>
+        <div className="mt-3 grid gap-2 md:mt-5 md:grid-cols-3 md:gap-3">
+          {TALK.map((x, k) => (
+            <button key={x.lang} type="button" disabled={!ready} aria-pressed={run?.k === k} onClick={() => go(k)} className="say">
+              <span className="text-white/65">{x.lang}</span> “{x.say}”
+            </button>
+          ))}
+        </div>
+        <p className="m-0 mt-3 text-[14px] text-white/65">
+          Sample conversation and scores. Next up: <Link href="/projects?p=munimji" className="link text-white">Munimji</Link>, a shopkeeper’s ledger you talk to.
+        </p>
+      </div>
+    </>
+  );
+}
 
 function Stop({ id, dark, tall, label, children }: { id?: string; dark?: boolean; tall?: boolean; label?: string; children: React.ReactNode }) {
   return (
@@ -38,10 +99,11 @@ function Stop({ id, dark, tall, label, children }: { id?: string; dark?: boolean
   );
 }
 
-export default function Hall() {
+export default function Machine() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  const live = useRef<Engine | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "flat">("loading");
 
   useEffect(() => {
@@ -85,7 +147,7 @@ export default function Hall() {
       ptr.x += (aim.x - ptr.x) * k;
       ptr.y += (aim.y - ptr.y) * k;
       const night = engine.frame(T, now / 1000, dt, ptr);
-      const next = night > 0.5 ? "dark" : T > stops.length - 1.5 ? "open" : "light";
+      const next = night > 0.5 ? "dark" : "open";
       if (next !== tone) document.documentElement.dataset.tone = tone = next;
     };
 
@@ -109,20 +171,22 @@ export default function Hall() {
     window.addEventListener("resize", resize);
 
     // the text is on screen first; the room arrives behind it
-    import("./room.js")
+    import("./engine.js")
       .then((m) =>
-        m.createHall(el, {
+        m.createMachine(el, {
           small, calm, portrait: "/images/hall/profile.jpg",
           screens: SCREENS.map((p) => ({ img: `/images/hall/${p.id}.jpg`, href: `/projects?p=${p.id}` })),
+          sites: SITES.map((p) => ({ id: p.id, name: p.name })),
+          chips: CHIPS,
         }),
       )
       .then((e) => {
         if (dead) return e.dispose();
-        engine = e as unknown as Engine;
+        engine = live.current = e as unknown as Engine;
         setState("ready");
       })
       .catch((err) => {
-        console.error("The 3D room could not start:", err);
+        console.error("The 3D machine could not start:", err);
         setState("flat");
       });
     id = requestAnimationFrame(loop);
@@ -150,9 +214,9 @@ export default function Hall() {
   }, [router]);
 
   return (
-    <div ref={root} data-hall={state} className="relative">
-      <canvas ref={canvas} aria-hidden="true" className="hall-canvas" />
-      <div className="hall-foot" aria-hidden="true" />
+    <div ref={root} data-machine={state} className="relative text-white">
+      <canvas ref={canvas} aria-hidden="true" className="machine-canvas" />
+      <div className="machine-foot" aria-hidden="true" />
 
       <Stop label="Introduction">
         <div className="mt-auto flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
@@ -160,24 +224,28 @@ export default function Hall() {
             <span className="sr-only">Naman Bansal. </span>I turn ideas into AI products people trust and use
           </h1>
           <div className="flex shrink-0 flex-wrap gap-3">
-            <a href="#work" onClick={(e) => { e.preventDefault(); scrollToTarget("#work"); }} className="btn">See the work</a>
+            <a href="#work" onClick={(e) => { e.preventDefault(); scrollToTarget("#work"); }} className="btn btn-light">See the work</a>
             <Link href="/book-a-call" className="btn btn-line">Start a project</Link>
           </div>
         </div>
+      </Stop>
+
+      <Stop id="now" tall label="What I'm building now">
+        <Voice engine={live} ready={state === "ready"} />
       </Stop>
 
       {SCREENS.map((p, i) => (
         <Stop key={p.id} id={i === 0 ? "work" : undefined} label={p.name}>
           <div className={`mt-auto w-full md:my-auto md:w-[31%] ${i % 2 ? "" : "md:ml-auto"}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/images/hall/${p.id}.jpg`} alt="" loading="lazy" className="hall-flat mb-6 w-full" />
+            <img src={`/images/hall/${p.id}.jpg`} alt="" loading="lazy" className="machine-flat mb-6 w-full" />
             <h2 className="display m-0 text-[clamp(38px,4.6vw,72px)]">{p.name}</h2>
-            <p className="m-0 mt-4 max-w-[400px] text-[17px] leading-[1.5]">{LINES[p.id]}</p>
-            <p className="m-0 mt-3 text-[15px] text-[var(--subtle)]">
+            <p className="m-0 mt-4 max-w-[400px] text-[17px] leading-[1.5] text-white/80">{LINES[p.id]}</p>
+            <p className="m-0 mt-3 text-[15px] text-white/65">
               {p.role}{p.org ? ` at ${p.org}` : ""}, {p.year}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href={`/projects?p=${p.id}`} className="btn">How it works</Link>
+              <Link href={`/projects?p=${p.id}`} className="btn btn-light">How it works</Link>
               <a href={p.href} target="_blank" rel="noreferrer" className="btn btn-line">Visit</a>
             </div>
             {i === SCREENS.length - 1 && (
@@ -187,36 +255,32 @@ export default function Hall() {
         </Stop>
       ))}
 
-      <Stop id="now" label="What I'm building now">
-        <h2 className="display m-0 max-w-[720px] text-[clamp(30px,4.6vw,72px)]">What I&apos;m building now</h2>
-        <div className="mt-auto grid gap-7 md:max-w-[980px] md:grid-cols-2 md:gap-14">
-          {[
-            ["growthyari", "GrowthYari", "Voice interviews for hiring. A candidate talks with an AI in English, Hindi or Hinglish, and the employer gets a scorecard linked to what was said.", "In pilots with 4 companies"],
-            ["munimji", "Munimji", "A shopkeeper’s ledger you talk to. Say who paid and how much, and it keeps the balance and the reminders.", "In progress"],
-          ].map(([id, name, text, status]) => (
-            <div key={id}>
-              <h3 className="display m-0 text-[clamp(24px,2.2vw,34px)]">{name}</h3>
-              <p className="m-0 mt-2 max-w-[440px] text-[15px] leading-[1.5] md:text-[17px]">{text}</p>
-              <p className="m-0 mt-2 text-[15px]">
-                <Link href={`/projects?p=${id}`} className="link inline-flex min-h-11 items-center">{status}. See how it works</Link>
-              </p>
-            </div>
-          ))}
+      <Stop id="proof" tall label="Results so far">
+        <div className="mt-auto w-full md:my-auto md:ml-auto md:w-[37%]" onPointerLeave={() => live.current?.fact(-1)}>
+          <h2 className="display m-0 text-[clamp(32px,4vw,62px)]">It has to work after launch</h2>
+          <dl className="m-0 mt-5 md:mt-8">
+            {PROOF.map(([n, text, org], i) => (
+              <div key={org} onPointerEnter={() => live.current?.fact(i)} className="pointer-events-auto grid grid-cols-[104px_1fr] items-baseline gap-x-4 border-t border-white/20 py-3 md:grid-cols-1 md:gap-y-1 md:py-4 xl:grid-cols-[172px_1fr]">
+                <dt className="display text-[clamp(24px,2.5vw,38px)]">{n}</dt>
+                <dd className="m-0 text-[15px] leading-[1.45] text-white/80 md:text-[17px]">{text} <span className="text-white/65">{org}</span></dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </Stop>
 
-      <Stop id="websites" dark label="Websites and their prompts">
-        <h2 className="display m-0 mt-auto text-[clamp(40px,5.5vw,104px)] md:mt-0">Websites, with the prompts</h2>
-        <div className="mt-4 md:ml-auto md:mt-auto md:w-[31%]">
-          <p className="m-0 max-w-[470px] text-[17px] leading-[1.5] text-white/80">
+      <Stop id="websites" label="Websites and their prompts">
+        <h2 className="display m-0 max-w-[900px] text-[clamp(38px,5.2vw,92px)]">Websites, with the prompts</h2>
+        <div className="mt-auto flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <p className="m-0 max-w-[520px] text-[17px] leading-[1.5] text-white/80">
             I build these with AI, one industry at a time. Copy a prompt, paste it into Claude Code, and make your own.
           </p>
-          <Link href="/websites" className="btn btn-light mt-7">See them all</Link>
+          <Link href="/websites" className="btn btn-light self-start">See them all</Link>
         </div>
       </Stop>
 
       {SITES.map((p, i) => (
-        <Stop key={p.id} id={`site-${p.id}`} dark label={p.name}>
+        <Stop key={p.id} id={`site-${p.id}`} label={p.name}>
           <div className={`mt-auto w-full md:my-auto md:w-[31%] ${i % 2 ? "md:ml-auto" : ""}`}>
             <h2 className="display m-0 text-[clamp(38px,4.6vw,72px)]">{p.name}</h2>
             <p className="m-0 mt-4 max-w-[400px] text-[17px] leading-[1.5] text-white/80">{LINES[p.id]}</p>
@@ -229,25 +293,29 @@ export default function Hall() {
       ))}
 
       <Stop id="about" label="About Naman">
-        <div className="mt-auto w-full md:my-auto md:ml-auto md:w-[42%]">
+        <div className="mt-auto w-full md:my-auto md:ml-auto md:w-[37%]">
           <h2 className="display m-0 text-[clamp(34px,4.4vw,68px)]">Hi, I&apos;m Naman</h2>
-          <p className="m-0 mt-4 max-w-[480px] text-[17px] leading-[1.55]">
+          <p className="m-0 mt-4 max-w-[480px] text-[17px] leading-[1.55] text-white/80">
             I&apos;m a full-stack engineer in Delhi NCR. Over the last 2+ years I&apos;ve shipped e-commerce at Mono, cloud-cost
             tools at XEqualTo and multi-agent property search at Star Estate. Now I build real-time voice AI at GrowthYari.
           </p>
-          <p className="m-0 mt-3 max-w-[480px] text-[17px] leading-[1.55]">
+          <p className="m-0 mt-3 max-w-[480px] text-[17px] leading-[1.55] text-white/80">
             Off the keyboard: long bike rides, cricket and badminton.
           </p>
-          <Link href="/about" className="btn mt-6">Read my story</Link>
+          <p className="sr-only">I work with {CHIPS.join(", ")}.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/about" className="btn btn-light">Read my story</Link>
+            <a href="https://github.com/Namanb454" target="_blank" rel="noreferrer" className="btn btn-line">See my GitHub</a>
+          </div>
         </div>
       </Stop>
 
       <Stop id="contact" label="Contact">
-        <div className="mt-[9svh] text-center">
-          <h2 className="display m-0 text-[clamp(44px,8vw,132px)]">What should we build?</h2>
+        <div className="machine-end m-auto text-center text-[var(--fg)]">
+          <h2 className="display m-0 text-[clamp(38px,5.2vw,92px)]">What should we build?</h2>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/book-a-call" className="btn">Book a call</Link>
-            <a href="https://www.instagram.com/namanbansaldev/" target="_blank" rel="noreferrer" className="btn btn-line">Message me on Instagram</a>
+            <a href="https://www.instagram.com/namanbansaldev/" target="_blank" rel="noreferrer" className="btn btn-line machine-ig">Message me on Instagram</a>
           </div>
         </div>
       </Stop>
