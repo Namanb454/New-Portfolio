@@ -1,0 +1,34 @@
+1:"$Sreact.fragment"
+2:"/sites/panchatatva/_next/static/chunks/3qfy96eoyh-ek.js"
+3:"/sites/panchatatva/_next/static/chunks/047lyc76xg-56.js"
+4:I[87398,["$2","$3"],"Header"]
+5:I[39756,["$2","$3"],"default"]
+6:I[37457,["$2","$3"],"default"]
+7:I[22016,["$2","$3"],""]
+8:I[87398,["$2","$3"],"Footer"]
+9:I[9492,["$2","$3"],"default"]
+10:"/sites/panchatatva/_next/static/chunks/3mjo1-mr5fiaz.js"
+11:I[66840,["$2","$3","$10"],"VisitForm"]
+12:I[97367,["$2","$3"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$2","$3"],"$16"]
+18:"MetadataBoundary"
+19:I[97367,["$2","$3"],"$18"]
+1a:I[27201,["$2","$3"],"IconMark"]
+:HL["/sites/panchatatva/_next/static/chunks/0d8iqu-fi9aec.css","style"]
+b:X
+e:X
+e:C
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","section",null,{"className":"visit","data-tone":"light","children":[["$","div",null,{"className":"visit-say","children":[["$","h1",null,{"children":"Walk your site with us"}],["$","p",null,{"children":"Bring the plot, the survey or just an idea. Every Panchatatva project begins with a visit."}]]}],["$","$L11",null,{}]]}],[["$","script","script-0",{"src":"/sites/panchatatva/_next/static/chunks/3mjo1-mr5fiaz.js","async":true}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$b"}}]]
+c:[["children",{"s":"visit","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@d","v":"$e","s":"$b"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/sites/panchatatva/_next/static/chunks/0d8iqu-fi9aec.css","precedence":"next"}],["$","script","script-0",{"src":"/sites/panchatatva/_next/static/chunks/3qfy96eoyh-ek.js","async":true}],["$","script","script-1",{"src":"/sites/panchatatva/_next/static/chunks/047lyc76xg-56.js","async":true}]],["$","html",null,{"lang":"en-IN","className":"UJofta_variable _6R1a3G_variable","children":["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","$L4",null,{}],["$","main",null,{"id":"main","tabIndex":-1,"children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[["$","section",null,{"className":"lost","data-tone":"dark","children":[["$","h1",null,{"children":"There is no room here"}],["$","p",null,{"children":"The page you followed has moved or was never built."}],["$","$L7",null,{"className":"btn","href":"/","children":"Back to the plan"}]]}],[]]}]}],["$","$L8",null,{}],["$","$L9",null,{}]]}]}]]}],"p":"$@a","v":null,"s":"$b"},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#12100e"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Book a site visit | Panchatatva Architects"}],["$","meta","1",{"name":"description","content":"Tell Panchatatva Architects about your site in Bengaluru, Hassan or nearby, and book a visit to walk it together."}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","link","3",{"rel":"canonical","href":"https://panchatatva.vercel.app/visit"}],["$","meta","4",{"property":"og:title","content":"Book a site visit | Panchatatva Architects"}],["$","meta","5",{"property":"og:description","content":"Tell Panchatatva Architects about your site in Bengaluru, Hassan or nearby, and book a visit to walk it together."}],["$","meta","6",{"property":"og:site_name","content":"Panchatatva Architects"}],["$","meta","7",{"property":"og:locale","content":"en_IN"}],["$","meta","8",{"property":"og:image","content":"https://panchatatva.vercel.app/share.jpg"}],["$","meta","9",{"property":"og:image:width","content":"1200"}],["$","meta","10",{"property":"og:image:height","content":"630"}],["$","meta","11",{"property":"og:image:alt","content":"The Panchatatva mark as a building, seen from above"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"Book a site visit | Panchatatva Architects"}],["$","meta","15",{"name":"twitter:description","content":"Tell Panchatatva Architects about your site in Bengaluru, Hassan or nearby, and book a visit to walk it together."}],["$","meta","16",{"name":"twitter:image","content":"https://panchatatva.vercel.app/share.jpg"}],["$","meta","17",{"name":"twitter:image:alt","content":"The Panchatatva mark as a building, seen from above"}],["$","meta","18",{"name":"twitter:image:width","content":"1200"}],["$","meta","19",{"name":"twitter:image:height","content":"630"}],["$","link","20",{"rel":"icon","href":"/sites/panchatatva/icon.svg","type":"image/svg+xml"}],["$","link","21",{"rel":"icon","href":"/sites/panchatatva/favicon.ico"}],["$","link","22",{"rel":"apple-touch-icon","href":"/sites/panchatatva/apple-icon.png"}],["$","$L1a","23",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$b"}},"a":"$@1c","u":"$@1d","b":"akV_rP6us6lo2tUNOmG78"}
+14:null
+b:300
+1d:true
+b:C
+1c:0
+d:"$undefined"
+a:"$undefined"
+1b:"$undefined"
+15:"$undefined"

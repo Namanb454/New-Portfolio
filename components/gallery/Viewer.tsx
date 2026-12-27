@@ -30,7 +30,7 @@ function Live({ name, src, poster, onExit }: { name: string; src: string; poster
     fit();
     const start = performance.now();
     const wait = setInterval(() => {
-      if (!f.contentDocument?.querySelector(".ready") && performance.now() - start < 9000) return;
+      if (!f.contentDocument?.querySelector(".ready, .is-ready") && performance.now() - start < 9000) return;
       clearInterval(wait);
       setReady(true);
       f.focus();

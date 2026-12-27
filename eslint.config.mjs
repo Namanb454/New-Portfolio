@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // a finished build of another website, not source code
+    "public/sites/panchatatva/**",
   ]),
 ]);
 

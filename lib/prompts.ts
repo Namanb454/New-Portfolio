@@ -286,4 +286,43 @@ Quality
 - Aim for 60 frames a second: share one compiled shader between metals with the same finish, merge everything that doesn't move, skip sun shadows on faces turned away from it, lower the sharpness when frames run slow, and prepare the outside scene in small steps before it is needed.
 - Phone, tablet and desktop. Keyboard control for everything, visible focus, reduced-motion support, and a readable page when 3D is not available.
 - Look at screenshots of every scene on desktop and phone, and keep fixing until each one could be a film still.`,
+  panchatatva: `Build a website for an architecture studio. The idea: the studio's logo is a floor plan. Take my logo, treat each of its shapes as a room, and let visitors walk through it. If I haven't given you a logo, ask me for one. The example below is a logo of five shapes on a golden curve: an arc, a circle, a triangle, a square and a rectangle, for wind, earth, fire, space and water.
+
+Rules
+- It must look like a photograph of a real place, never flat, illustrated or like a game.
+- Say plainly on the page that this place is imagined from the logo and is not a built project.
+- Use only facts and photographs I give you. Don't invent clients, awards, prices or contact details. List what is missing.
+
+Tech. Next.js with a static export, TypeScript, plain three.js and custom shaders. No downloaded models or textures: the building, trees and materials are all made in code.
+
+The place (one unit is one metre, drawn exactly on the logo's own geometry)
+- Wind, the arc: a curved covered walk with a pierced brick screen on its outer side. Sun comes through and lays the pattern on the floor.
+- Earth, the circle: a round lawn held by a stone seat, with a big old peepal tree in the middle.
+- Fire, the triangle: a sunken terracotta court. Oil lamps in small arched niches cover the walls, with a fire bowl in the centre.
+- Space, the square: a tall ochre room with no roof, holding one piece of sky.
+- Water, the rectangle: a stepped tank that reflects the ochre wall.
+- Red earth, boulders and low hills around it. Lime plaster, granite slabs, brick and terracotta, each with real wear.
+
+The light
+- One real sun with soft shadows that get blurrier further from what casts them.
+- Work out the bounced light once with a small path tracer script, save it to a file, and blend it with the time of day. This is what makes it look real.
+- A drawn sky with clouds and stars, light shafts through the screen, then depth of field, bloom, fine grain and film-like contrast.
+
+The walk (one pinned canvas, about ten screens of scrolling)
+1. The flat logo, seen from straight above. It rises into the building. "Five elements, one plan."
+2. The camera comes down and enters. Morning in the wind walk, midday under the tree, dusk in the fire court, night in the open room, first light at the tank.
+3. It rises back to the plan and the visitor takes over: pick a day and an hour, and the sun moves to its true position for the studio's city. Show its height, direction, sunrise and sunset.
+
+Type. One variable font family with a width axis, such as Anek, in Latin and the local script. Each element's word behaves like the element: Wind is stretched wide, Earth is heavy and narrow, Fire gains weight as it lights, Space is thin and open, Water is mirrored in its own surface. Place each word differently on the screen.
+
+The other pages
+- A page for each real project, in that project's own colour, with one small 3D study of its best idea that the visitor can move. Mine: a lamp behind a brick screen that throws its pattern across the floor, and a wall of blue fluted panels cut by a wave that follows the pointer. Then the real photographs, each in a different place on the page.
+- Approach: a sun plan that shows which walls get sun at any hour.
+- Studio: the founders, and how the logo is drawn.
+- Visit: a short form with clear errors.
+
+Quality
+- 60 frames a second on a laptop. Lower the sharpness when frames run slow, and stop drawing when nothing moves.
+- Phones, tablets and short laptops. Keyboard control, visible focus, and still pictures of every scene for reduced motion and for browsers without WebGL.
+- Look at screenshots of every scene on desktop and phone, and keep fixing until each one could pass as a photograph.`,
 };

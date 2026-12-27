@@ -37,6 +37,13 @@ export const WORKS: Work[] = [
     [3, "Two people standing in front of a huge glowing clock face"],
     [4, "The finished rose gold watch, 36 mm wide"],
   ]),
+  { ...site3d("panchatatva", "Panchatatva", "Architecture studio, real-time 3D website", "The studio's logo is a floor plan. Scroll and you walk through it, from morning wind to a court of lamps at dusk.", [
+    [1, "The studio's logo built as a real place, seen from above"],
+    [2, "Sunlight coming through a curved brick screen, with the word Wind"],
+    [3, "A terracotta court lit by oil lamps at dusk, with the word Fire"],
+    [4, "An ochre wall over a still tank, with the word Water"],
+    [5, "Blue fluted panels in a café, cut by a glowing wave"],
+  ]), play: "/sites/panchatatva" },
   site3d("leadline", "Leadline", "Deep-sea survey, real-time 3D website", "One long dive, from a grey morning sea to smoking vents at 2,400 metres, where sound draws the map.", [
     [1, "A yellow submersible floating on a grey sea"],
     [2, "The submersible's glass cabin under water at 26 metres"],
@@ -172,16 +179,6 @@ export const WORKS: Work[] = [
       s("notlike-2", "web", "Seen wherever people look"),
       s("notlike-4", "web", "Most brands sound like the other fifty-five"),
       s("notlike-3", "web", "A case study for a clear aligner brand"),
-    ],
-  },
-  {
-    id: "panchatatva", name: "Panchatatva", what: "Architecture studio website", group: "website", href: "https://panchatatva.vercel.app",
-    line: "A house comes apart floor by floor to show the five elements behind the studio's work.",
-    shots: [
-      s("panchatatva-1", "web", "Space and nature, in harmony"),
-      s("panchatatva-2", "web", "A house drawn in layers, one for each element"),
-      s("panchatatva-3", "web", "Selected projects"),
-      s("panchatatva-4", "web", "A stone and glass house with a planted front"),
     ],
   },
   {
