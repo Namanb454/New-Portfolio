@@ -7,6 +7,7 @@ import { scrollToTarget } from "./SmoothScroll";
 const LINKS = [
   { href: "/#work", hash: "#work", label: "Work", match: "/projects" },
   { href: "/websites", label: "Websites", match: "/websites" },
+  { href: "/gallery", label: "Gallery", match: "/gallery", wide: true },
   { href: "/about", label: "About", match: "/about" },
 ];
 
@@ -24,7 +25,7 @@ export default function Navbar({ home }: { home: boolean }) {
             href={l.href}
             aria-current={path.startsWith(l.match) ? "page" : undefined}
             onClick={(e) => { if (home && l.hash) { e.preventDefault(); scrollToTarget(l.hash); } }}
-            className="link inline-flex min-h-11 items-center text-[15px] sm:text-[16px]"
+            className={`link min-h-11 items-center text-[15px] sm:text-[16px] ${l.wide ? "hidden sm:inline-flex" : "inline-flex"}`}
           >
             {l.label}
           </Link>

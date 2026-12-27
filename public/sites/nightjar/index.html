@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nightjar. Overnight, by private jet</title>
+<meta name="description" content="One aircraft, eight people, one night. Leave New York in the rain and wake up in Lisbon, Marrakech or Bodø.">
+<meta name="theme-color" content="#0a0d16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1424'/%3E%3Crect x='10.5' y='6.5' width='11' height='19' rx='5.5' fill='%23f0b071'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head><body class="wall">
+<a class="skip" href="#nights">Skip the flight</a>
+<div class="load" role="status"><b>Nightjar</b><i><s></s></i><span>Starting the engines</span></div>
+<header><a class="mark" href="#top">Nightjar</a><nav><a href="#nights">Nights</a><a href="#evening">On board</a><button class="snd" aria-pressed="false">Sound off</button><a class="ask" href="#request">Request a night</a></nav></header>
+<main id="top">
+<div class="walk"><div class="stage"><canvas id="gl" aria-hidden="true"></canvas><div class="veil"></div>
+ <section class="s hero" data-in="-1" data-out=".062"><h1>Fall asleep in the rain. Wake up in <em class="to">Lisbon</em>.</h1><p>Nightjar is one aircraft that flies at night, for up to eight people who know each other.</p>
+  <div class="pick" role="radiogroup" aria-label="Where to wake up"></div></section>
+ <section class="s off" data-in=".115" data-out=".185"><h2>You leave from a side door, not a terminal.</h2><p>From the car to your seat takes six minutes. Bags go up the stairs with you.</p></section>
+ <section class="s grey" data-in=".235" data-out=".31"><h2>Four minutes of grey.</h2><p>We keep the cabin dark on the way up, so your eyes are ready.</p></section>
+ <section class="s moon" data-in=".445" data-out=".535"><h2>Then the weather belongs to someone&nbsp;else.</h2></section>
+ <section class="s quiet" data-in=".572" data-out=".632"><h2>Quiet enough to hear ice settle.</h2><dl><div><dt>Cruising height</dt><dd>14,900 m</dd></div><div><dt>Sound at the pillow</dt><dd>46 dB</dd></div><div><dt>Cabin air</dt><dd>as if at 900 m</dd></div></dl></section>
+ <section class="s cabin" data-in=".692" data-out=".772"><h2>Set the room.</h2><div class="set"><label><span>Blinds</span><input type="range" class="blind" min="0" max="100" value="0" aria-label="Lower the blinds"><output>Open</output></label><label><span>Light</span><input type="range" class="lamp" min="0" max="100" value="70" aria-label="Cabin light"><output>70%</output></label></div><p class="tip">You can pull a blind down with your hand too.</p></section>
+ <section class="s dawn" data-in=".822" data-out=".862"><h2>Good morning.</h2></section>
+ <section class="s land" data-in=".915" data-out="2"><p class="when"></p><h2 class="to">Lisbon</h2><p class="note"></p><div class="go"><a class="btn" href="#request">Request this night</a><button class="again">Fly somewhere else</button></div></section>
+ <div class="strip" aria-hidden="true"><span class="a"><b>New York</b><i class="dep">19:50</i></span><div class="line"><svg viewBox="0 0 1000 60" preserveAspectRatio="none"><path class="p0"/><path class="p1"/></svg><u></u><q></q></div><span class="b"><b class="to">Lisbon</b><i class="arr">07:15</i></span></div>
+ <p class="hint">Scroll to leave</p>
+</div></div>
+<div class="day">
+<section id="nights" class="nights"><h2>Nights we fly</h2><p class="lead">You book the whole aircraft. The price is the same for one person or eight.</p><div class="rows"></div></section>
+<section id="evening" class="evening"><div class="ehead"><h2>How the night goes</h2><p>This is the flight to <span class="to">Lisbon</span>. New York time on the way out, local time once you wake.</p></div><ol class="hours"></ol></section>
+<section id="request" class="request"><div><h2>Request a night</h2><p>Tell us when. A person answers, usually within the hour, with a price that doesn't move.</p></div>
+ <form novalidate><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Wake up in<select name="to"></select></label><label>Night of<input name="date" type="date" required></label><fieldset><legend>People on board</legend><div class="ppl"></div></fieldset><button class="btn">Send request</button><p class="msg" role="status"></p></form></section>
+<footer><a class="mark" href="#top">Nightjar</a><p>Nightjar is an invented airline, made for a portfolio. Nothing here can be booked. The aircraft, cabin, weather and landscapes are all drawn live by code, with no photographs.</p></footer>
+</div></main>
+<script type="module" src="main.js"></script>
+</body></html>
