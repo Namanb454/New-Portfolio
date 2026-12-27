@@ -1,0 +1,5 @@
+:HL["/sites/panchatatva/_next/static/chunks/0d8iqu-fi9aec.css","style"]
+:HL["/sites/panchatatva/_next/static/media/0a3a31ea204c2a87-s.p.19hdfmp4b5xuy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"studio","h":96,"c":"$Q2"}]]
+0:{"b":"akV_rP6us6lo2tUNOmG78","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

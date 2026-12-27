@@ -14,7 +14,7 @@ type Wall = {
 type View = "wall" | "list";
 
 // what surrounds the opening tile, nearest first
-const FIRST = ["fourthwheel-1", "growthyari-employer", "leadline-4", "nightjar-3", "munimji-ledger", "daylong-1", "foolscap-1", "space-3", "chanakya-overview", "tarn-1", "growthyari-site-1", "notlike-1", "runout-1", "panchatatva-3"];
+const FIRST = ["fourthwheel-1", "growthyari-employer", "panchatatva-3", "leadline-4", "nightjar-3", "munimji-ledger", "daylong-1", "foolscap-1", "space-3", "chanakya-overview", "tarn-1", "growthyari-site-1", "notlike-1", "runout-1"];
 
 const pickScreens = (f: Filter) => (f === "all" ? SCREENS : SCREENS.filter((s) => s.tag === f));
 const words = (f: Filter) => {

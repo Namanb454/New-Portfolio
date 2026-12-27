@@ -38,7 +38,7 @@ export default function LiveSite({ name, src, scene }: { name: string; src: stri
       const doc = f.contentDocument, win = f.contentWindow;
       const el = doc?.querySelector<HTMLElement>(scene);
       if (!doc || !win || !el) return;
-      if (!shown && (doc.querySelector(".ready") || performance.now() - start > 9000)) {
+      if (!shown && (doc.querySelector(".ready, .is-ready") || performance.now() - start > 9000)) {
         shown = true;
         doc.documentElement.style.scrollbarWidth = "none";
         setReady(true);
